@@ -1,0 +1,254 @@
+{
+  "hardware": {
+    "gpu": "GeForce RTX 5090",
+    "driver": "621.14",
+    "os": "Windows 11 Pro"
+  },
+  "geometry": {
+    "width": 1920,
+    "height": 2560,
+    "steps": 8,
+    "sampler": "euler",
+    "scheduler": "simple"
+  },
+  "packaged_two_lora": {
+    "warmups_per_mode": 3,
+    "median_stock_seconds": 21.822376,
+    "median_accelerated_seconds": 14.995048,
+    "frames": [
+      {
+        "input": "A",
+        "repeat": 1,
+        "stock_seconds": 20.777859,
+        "accelerated_seconds": 14.985485,
+        "rgb_equal": true,
+        "dispatch": {
+          "qkv": 224,
+          "fc1": 224,
+          "sage": 224,
+          "fp16": 672
+        }
+      },
+      {
+        "input": "B",
+        "repeat": 1,
+        "stock_seconds": 22.219505,
+        "accelerated_seconds": 14.979284,
+        "rgb_equal": true,
+        "dispatch": {
+          "qkv": 224,
+          "fc1": 224,
+          "sage": 224,
+          "fp16": 672
+        }
+      },
+      {
+        "input": "A",
+        "repeat": 2,
+        "stock_seconds": 22.30081,
+        "accelerated_seconds": 15.004611,
+        "rgb_equal": true,
+        "dispatch": {
+          "qkv": 224,
+          "fc1": 224,
+          "sage": 224,
+          "fp16": 672
+        }
+      },
+      {
+        "input": "B",
+        "repeat": 2,
+        "stock_seconds": 21.425248,
+        "accelerated_seconds": 15.117782,
+        "rgb_equal": true,
+        "dispatch": {
+          "qkv": 224,
+          "fc1": 224,
+          "sage": 224,
+          "fp16": 672
+        }
+      }
+    ]
+  },
+  "packaged_public_example": {
+    "warmups_per_mode": 2,
+    "median_stock_seconds": 21.621794,
+    "median_accelerated_seconds": 14.959436,
+    "frames": [
+      {
+        "input": "A",
+        "repeat": 1,
+        "stock_seconds": 21.614447,
+        "accelerated_seconds": 14.971614,
+        "rgb_equal": true,
+        "dispatch": {
+          "qkv": 224,
+          "fc1": 224,
+          "sage": 224,
+          "fp16": 672
+        }
+      },
+      {
+        "input": "B",
+        "repeat": 1,
+        "stock_seconds": 21.62914,
+        "accelerated_seconds": 14.947257,
+        "rgb_equal": true,
+        "dispatch": {
+          "qkv": 224,
+          "fc1": 224,
+          "sage": 224,
+          "fp16": 672
+        }
+      }
+    ]
+  },
+  "research_timing": [
+    {
+      "mode": "research_control",
+      "input": "A",
+      "request_seconds": 12.9204097,
+      "rgb_equal_to_reference": true
+    },
+    {
+      "mode": "fused_query_and_fc1_input",
+      "input": "B",
+      "request_seconds": 12.5516294,
+      "rgb_equal_to_reference": true
+    },
+    {
+      "mode": "fused_query_and_fc1_input",
+      "input": "A",
+      "request_seconds": 12.5366591,
+      "rgb_equal_to_reference": true
+    },
+    {
+      "mode": "research_control",
+      "input": "B",
+      "request_seconds": 12.7649458,
+      "rgb_equal_to_reference": true
+    },
+    {
+      "mode": "fused_query_and_fc1_input",
+      "input": "A",
+      "request_seconds": 12.5496354,
+      "rgb_equal_to_reference": true
+    },
+    {
+      "mode": "research_control",
+      "input": "B",
+      "request_seconds": 12.6871743,
+      "rgb_equal_to_reference": true
+    },
+    {
+      "mode": "research_control",
+      "input": "A",
+      "request_seconds": 12.8479413,
+      "rgb_equal_to_reference": true
+    },
+    {
+      "mode": "fused_query_and_fc1_input",
+      "input": "B",
+      "request_seconds": 12.4987055,
+      "rgb_equal_to_reference": true
+    }
+  ],
+  "research_nvml_gpm": [
+    {
+      "mode": "research_control",
+      "input": "A",
+      "request_seconds": 12.7987561,
+      "rgb_equal_to_reference": true,
+      "full_tensor_active_percent": 73.5695,
+      "full_gpm_coverage": 1.0,
+      "full_gpm_samples": 86,
+      "sampler_tensor_active_percent": 77.0394,
+      "sampler_gpm_coverage": 1.0,
+      "sampler_gpm_samples": 81
+    },
+    {
+      "mode": "fused_query_and_fc1_input",
+      "input": "B",
+      "request_seconds": 12.5240564,
+      "rgb_equal_to_reference": true,
+      "full_tensor_active_percent": 75.388,
+      "full_gpm_coverage": 1.0,
+      "full_gpm_samples": 85,
+      "sampler_tensor_active_percent": 77.708,
+      "sampler_gpm_coverage": 1.0,
+      "sampler_gpm_samples": 81
+    },
+    {
+      "mode": "fused_query_and_fc1_input",
+      "input": "A",
+      "request_seconds": 12.5167872,
+      "rgb_equal_to_reference": true,
+      "full_tensor_active_percent": 74.9816,
+      "full_gpm_coverage": 1.0,
+      "full_gpm_samples": 84,
+      "sampler_tensor_active_percent": 77.8869,
+      "sampler_gpm_coverage": 1.0,
+      "sampler_gpm_samples": 80
+    },
+    {
+      "mode": "research_control",
+      "input": "B",
+      "request_seconds": 13.2032249,
+      "rgb_equal_to_reference": true,
+      "full_tensor_active_percent": 71.4062,
+      "full_gpm_coverage": 1.0,
+      "full_gpm_samples": 88,
+      "sampler_tensor_active_percent": 74.0403,
+      "sampler_gpm_coverage": 1.0,
+      "sampler_gpm_samples": 84
+    },
+    {
+      "mode": "fused_query_and_fc1_input",
+      "input": "A",
+      "request_seconds": 12.8930597,
+      "rgb_equal_to_reference": true,
+      "full_tensor_active_percent": 73.4209,
+      "full_gpm_coverage": 1.0,
+      "full_gpm_samples": 87,
+      "sampler_tensor_active_percent": 75.7685,
+      "sampler_gpm_coverage": 1.0,
+      "sampler_gpm_samples": 83
+    },
+    {
+      "mode": "research_control",
+      "input": "B",
+      "request_seconds": 12.6738791,
+      "rgb_equal_to_reference": true,
+      "full_tensor_active_percent": 74.662,
+      "full_gpm_coverage": 1.0,
+      "full_gpm_samples": 85,
+      "sampler_tensor_active_percent": 77.5384,
+      "sampler_gpm_coverage": 1.0,
+      "sampler_gpm_samples": 81
+    },
+    {
+      "mode": "research_control",
+      "input": "A",
+      "request_seconds": 12.7180136,
+      "rgb_equal_to_reference": true,
+      "full_tensor_active_percent": 74.3496,
+      "full_gpm_coverage": 1.0,
+      "full_gpm_samples": 85,
+      "sampler_tensor_active_percent": 77.0763,
+      "sampler_gpm_coverage": 1.0,
+      "sampler_gpm_samples": 81
+    },
+    {
+      "mode": "fused_query_and_fc1_input",
+      "input": "B",
+      "request_seconds": 12.5096941,
+      "rgb_equal_to_reference": true,
+      "full_tensor_active_percent": 75.6885,
+      "full_gpm_coverage": 1.0,
+      "full_gpm_samples": 84,
+      "sampler_tensor_active_percent": 78.4747,
+      "sampler_gpm_coverage": 1.0,
+      "sampler_gpm_samples": 80
+    }
+  ]
+}

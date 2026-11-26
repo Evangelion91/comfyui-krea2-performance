@@ -1,0 +1,100 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "krea2_turbo_fp8_scaled.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+      "type": "krea2",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "A documentary still life on a workbench in an old bicycle repair shop. A red steel toolbox sits behind a disassembled brass bell, with the spring and two slotted screws resting in a shallow enamel dish. Show the whole bell housing and enough of the bench to make its scale clear. The camera is in portrait orientation at the height of the bench, pointed slightly downward from the open doorway. Keep the horizon level and let the far edge of the bench run diagonally into the frame. The nearest corner of the toolbox has a small chip exposing dull steel. The chipped enamel on the dish shows dark gray spots with irregular edges. The wooden surface has old dents, fine scratches, faint oil rings, and a light scattering of grit in the grain.\n\nA cool overcast window lights the objects from the left. A warm ceiling tube in the back of the room is just bright enough to reflect in the bell housing. The brass has fine radial polishing marks and a soft gray patina near the mounting screw. Small grains of dust catch the edge of the light. Avoid overexposed chrome and deep black shadows. Keep the reds slightly faded and the midtones natural. The dish stays a pale off-white. The workshop is narrow and plainly furnished. An adjustable wrench, a strip of sandpaper, and a few curled shavings are visible behind the dish. A soft canvas apron hangs from a peg near the edge of the frame.\n\nThe background includes a painted cinder block wall, a partly visible bicycle wheel, and the underside of a shallow shelf. The wall has the uneven color of several old coats of paint, with small repairs along the mortar lines. The wheel should read as a circle with fine steel spokes. A folded blue rag sits low against the bench and catches a little cool light. Put the sharpest detail on the tiny screws at the front of the dish, with a gentle falloff in focus toward the wall. Render a plausible handheld phone photograph with restrained shadow noise, a little softness in the far corners, and enough structure in the darks to see the tools. The scene feels quiet and practical, as if the person repairing the bell stepped away for a minute. Leave a little breathing space between the objects. A thin reflection from the window runs across the far edge of the workbench and ends behind the toolbox."
+    }
+  },
+  "5": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "4",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1920,
+      "height": 2560,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "seed": 101,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "denoise": 1.0
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "krea2-bicycle-bell"
+    }
+  }
+}
