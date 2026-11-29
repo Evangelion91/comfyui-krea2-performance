@@ -1,0 +1,550 @@
+{
+  "comfyui_pr": "https://github.com/Comfy-Org/ComfyUI/pull/18014",
+  "comfy_kitchen_pr": "https://github.com/Comfy-Org/comfy-kitchen/pull/372",
+  "comfyui_control": "5f0d863aa0c52425ff27d48747bc45f9ab83c454",
+  "comfyui_published_head": "2241ff33c494967519bab198e01271a799f4afcb",
+  "kitchen_shared_build": "2550ab947829d43aaee36aa336969c4f2bec0b52",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "platform": "Windows",
+  "torch": "2.14.1+cu130",
+  "graph": "examples/bicycle-bell-api.json, load official diffusion checkpoint named in each case; public prompt, 478 tokens, no LoRA, simple schedule, batch 1",
+  "timing": "CUDA synchronize before and after KSampler.sample, median wall seconds; VAE decode after timing, uint8 RGB in memory. Two warm-ups (301, 302) discarded per case and process. Dispatch counted only in the first excluded warm-up; measured frames used uninstrumented operators.",
+  "flags": "--fp16-unet --fast fp16_accumulation --disable-triton-backend; --use-sage-attention or --use-pytorch-cross-attention according to the case",
+  "native_matrix": {
+    "convrot-euler": {
+      "attention": "SageAttention",
+      "control": {
+        "rows": [
+          {
+            "seed": 101,
+            "time_s": 13.015962800011039,
+            "rgb_sha256": "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08"
+          },
+          {
+            "seed": 102,
+            "time_s": 12.976626199990278,
+            "rgb_sha256": "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9"
+          },
+          {
+            "seed": 103,
+            "time_s": 12.993555900000501,
+            "rgb_sha256": "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943"
+          },
+          {
+            "seed": 104,
+            "time_s": 13.02630450000288,
+            "rgb_sha256": "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          }
+        ],
+        "sampler": "euler",
+        "width": 1920,
+        "height": 2560,
+        "cfg": 1.0,
+        "steps": 8,
+        "checkpoint": "krea2_turbo_int8_convrot.safetensors",
+        "warmup_dispatch": {
+          "native_rms": 0,
+          "text_fusions": 8,
+          "cached_text": 0
+        },
+        "median_s": 13.00475935000577
+      },
+      "candidate": {
+        "rows": [
+          {
+            "seed": 101,
+            "time_s": 12.287586299993563,
+            "rgb_sha256": "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08"
+          },
+          {
+            "seed": 102,
+            "time_s": 12.320066600004793,
+            "rgb_sha256": "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9"
+          },
+          {
+            "seed": 103,
+            "time_s": 12.280684299999848,
+            "rgb_sha256": "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943"
+          },
+          {
+            "seed": 104,
+            "time_s": 12.367253699994762,
+            "rgb_sha256": "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          }
+        ],
+        "sampler": "euler",
+        "width": 1920,
+        "height": 2560,
+        "cfg": 1.0,
+        "steps": 8,
+        "checkpoint": "krea2_turbo_int8_convrot.safetensors",
+        "warmup_dispatch": {
+          "native_rms": 908,
+          "text_fusions": 1,
+          "cached_text": 8
+        },
+        "median_s": 12.303826449999178
+      }
+    },
+    "fp8-euler": {
+      "attention": "SageAttention",
+      "control": {
+        "rows": [
+          {
+            "seed": 101,
+            "time_s": 5.7298700000101235,
+            "rgb_sha256": "4b9238a331a2572766eb9f09c893293e9e7c053a981025c6de04fd510a425943"
+          },
+          {
+            "seed": 102,
+            "time_s": 5.7729238999891095,
+            "rgb_sha256": "f620a3673e3525bfc7240da29807f7a7bcd5a9c102aad8671e57058c86d44e2f"
+          }
+        ],
+        "sampler": "euler",
+        "width": 1024,
+        "height": 1536,
+        "cfg": 1.0,
+        "steps": 8,
+        "checkpoint": "krea2_turbo_fp8_scaled.safetensors",
+        "warmup_dispatch": {
+          "native_rms": 0,
+          "text_fusions": 8,
+          "cached_text": 0
+        },
+        "median_s": 5.7513969499996165
+      },
+      "candidate": {
+        "rows": [
+          {
+            "seed": 101,
+            "time_s": 5.113045499994769,
+            "rgb_sha256": "4b9238a331a2572766eb9f09c893293e9e7c053a981025c6de04fd510a425943"
+          },
+          {
+            "seed": 102,
+            "time_s": 5.060689500009175,
+            "rgb_sha256": "f620a3673e3525bfc7240da29807f7a7bcd5a9c102aad8671e57058c86d44e2f"
+          }
+        ],
+        "sampler": "euler",
+        "width": 1024,
+        "height": 1536,
+        "cfg": 1.0,
+        "steps": 8,
+        "checkpoint": "krea2_turbo_fp8_scaled.safetensors",
+        "warmup_dispatch": {
+          "native_rms": 908,
+          "text_fusions": 1,
+          "cached_text": 8
+        },
+        "median_s": 5.086867500001972
+      }
+    },
+    "convrot-heun": {
+      "attention": "SageAttention",
+      "control": {
+        "rows": [
+          {
+            "seed": 101,
+            "time_s": 1.784794699997292,
+            "rgb_sha256": "03c38a60420de9f3442190138f30e650ec9e2c32d04866d9b276b68030ac38fd"
+          },
+          {
+            "seed": 102,
+            "time_s": 1.7697206000011647,
+            "rgb_sha256": "bf915692922ac99c4b3f7249f1f535932ee787380ab96247c0b3ffac8188391e"
+          }
+        ],
+        "sampler": "heun",
+        "width": 1024,
+        "height": 768,
+        "cfg": 1.0,
+        "steps": 4,
+        "checkpoint": "krea2_turbo_int8_convrot.safetensors",
+        "warmup_dispatch": {
+          "native_rms": 0,
+          "text_fusions": 7,
+          "cached_text": 0
+        },
+        "median_s": 1.7772576499992283
+      },
+      "candidate": {
+        "rows": [
+          {
+            "seed": 101,
+            "time_s": 1.59609300000011,
+            "rgb_sha256": "03c38a60420de9f3442190138f30e650ec9e2c32d04866d9b276b68030ac38fd"
+          },
+          {
+            "seed": 102,
+            "time_s": 1.6236298000003444,
+            "rgb_sha256": "bf915692922ac99c4b3f7249f1f535932ee787380ab96247c0b3ffac8188391e"
+          }
+        ],
+        "sampler": "heun",
+        "width": 1024,
+        "height": 768,
+        "cfg": 1.0,
+        "steps": 4,
+        "checkpoint": "krea2_turbo_int8_convrot.safetensors",
+        "warmup_dispatch": {
+          "native_rms": 795,
+          "text_fusions": 1,
+          "cached_text": 7
+        },
+        "median_s": 1.6098614000002271
+      }
+    },
+    "convrot-dpm": {
+      "attention": "SageAttention",
+      "control": {
+        "rows": [
+          {
+            "seed": 101,
+            "time_s": 1.5787558000010904,
+            "rgb_sha256": "067ba7f9194d641aa2754cdcb1338c028eb5e8276194eae949ed364943a92244"
+          },
+          {
+            "seed": 102,
+            "time_s": 1.5310243999992963,
+            "rgb_sha256": "766d582228edcdbd422d952813c99bf0ae36a5458b5aa8db6d492f3ea0945ba7"
+          }
+        ],
+        "sampler": "dpmpp_2m",
+        "width": 1024,
+        "height": 768,
+        "cfg": 1.0,
+        "steps": 6,
+        "checkpoint": "krea2_turbo_int8_convrot.safetensors",
+        "warmup_dispatch": {
+          "native_rms": 0,
+          "text_fusions": 6,
+          "cached_text": 0
+        },
+        "median_s": 1.5548901000001933
+      },
+      "candidate": {
+        "rows": [
+          {
+            "seed": 101,
+            "time_s": 1.3657695000001695,
+            "rgb_sha256": "067ba7f9194d641aa2754cdcb1338c028eb5e8276194eae949ed364943a92244"
+          },
+          {
+            "seed": 102,
+            "time_s": 1.3737309999996796,
+            "rgb_sha256": "766d582228edcdbd422d952813c99bf0ae36a5458b5aa8db6d492f3ea0945ba7"
+          }
+        ],
+        "sampler": "dpmpp_2m",
+        "width": 1024,
+        "height": 768,
+        "cfg": 1.0,
+        "steps": 6,
+        "checkpoint": "krea2_turbo_int8_convrot.safetensors",
+        "warmup_dispatch": {
+          "native_rms": 682,
+          "text_fusions": 1,
+          "cached_text": 6
+        },
+        "median_s": 1.3697502499999246
+      }
+    },
+    "convrot-cfg": {
+      "attention": "SageAttention",
+      "control": {
+        "rows": [
+          {
+            "seed": 101,
+            "time_s": 1.6766130000032717,
+            "rgb_sha256": "ce48efafd47030cbff2f370d0d40ddfa5d502712d7670af2b6a7f07eaceb4611"
+          },
+          {
+            "seed": 102,
+            "time_s": 1.6740205000096466,
+            "rgb_sha256": "67975bb386d4dc2155a3d932cb03acaa6e95a01acb7386be5051c881fb7ae683"
+          }
+        ],
+        "sampler": "euler",
+        "width": 768,
+        "height": 768,
+        "cfg": 2.0,
+        "steps": 4,
+        "checkpoint": "krea2_turbo_int8_convrot.safetensors",
+        "warmup_dispatch": {
+          "native_rms": 0,
+          "text_fusions": 4,
+          "cached_text": 0
+        },
+        "median_s": 1.6753167500064592
+      },
+      "candidate": {
+        "rows": [
+          {
+            "seed": 101,
+            "time_s": 1.619527200004086,
+            "rgb_sha256": "ce48efafd47030cbff2f370d0d40ddfa5d502712d7670af2b6a7f07eaceb4611"
+          },
+          {
+            "seed": 102,
+            "time_s": 1.6020153999998001,
+            "rgb_sha256": "67975bb386d4dc2155a3d932cb03acaa6e95a01acb7386be5051c881fb7ae683"
+          }
+        ],
+        "sampler": "euler",
+        "width": 768,
+        "height": 768,
+        "cfg": 2.0,
+        "steps": 4,
+        "checkpoint": "krea2_turbo_int8_convrot.safetensors",
+        "warmup_dispatch": {
+          "native_rms": 228,
+          "text_fusions": 4,
+          "cached_text": 0
+        },
+        "median_s": 1.610771300001943
+      }
+    },
+    "fp8-square": {
+      "attention": "PyTorch",
+      "control": {
+        "rows": [
+          {
+            "seed": 101,
+            "time_s": 19.1760162999999,
+            "rgb_sha256": "fa9c9569552a5f12fdd1bd107e50b5b6953f2a32c010ca2eb28047080514ead1"
+          },
+          {
+            "seed": 102,
+            "time_s": 18.95919039999717,
+            "rgb_sha256": "ce6f20a5464a1da9a4ed44455a11fc9f7fc304a6c6e8c769aadbf5fa6ee21733"
+          }
+        ],
+        "sampler": "euler",
+        "width": 2048,
+        "height": 2048,
+        "cfg": 1.0,
+        "steps": 8,
+        "checkpoint": "krea2_turbo_fp8_scaled.safetensors",
+        "warmup_dispatch": {
+          "native_rms": 0,
+          "text_fusions": 8,
+          "cached_text": 0
+        },
+        "median_s": 19.067603349998535
+      },
+      "candidate": {
+        "rows": [
+          {
+            "seed": 101,
+            "time_s": 17.714785599993775,
+            "rgb_sha256": "fa9c9569552a5f12fdd1bd107e50b5b6953f2a32c010ca2eb28047080514ead1"
+          },
+          {
+            "seed": 102,
+            "time_s": 17.58184220000112,
+            "rgb_sha256": "ce6f20a5464a1da9a4ed44455a11fc9f7fc304a6c6e8c769aadbf5fa6ee21733"
+          }
+        ],
+        "sampler": "euler",
+        "width": 2048,
+        "height": 2048,
+        "cfg": 1.0,
+        "steps": 8,
+        "checkpoint": "krea2_turbo_fp8_scaled.safetensors",
+        "warmup_dispatch": {
+          "native_rms": 908,
+          "text_fusions": 1,
+          "cached_text": 8
+        },
+        "median_s": 17.648313899997447
+      }
+    }
+  },
+  "published_commit_repeat": {
+    "case": "convrot-euler",
+    "attention": "SageAttention",
+    "candidate": {
+      "rows": [
+        {
+          "seed": 101,
+          "time_s": 12.480068199991365,
+          "rgb_sha256": "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08"
+        },
+        {
+          "seed": 102,
+          "time_s": 12.564912700006971,
+          "rgb_sha256": "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9"
+        },
+        {
+          "seed": 103,
+          "time_s": 12.53688030000194,
+          "rgb_sha256": "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943"
+        },
+        {
+          "seed": 104,
+          "time_s": 12.370498499993118,
+          "rgb_sha256": "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+        }
+      ],
+      "sampler": "euler",
+      "width": 1920,
+      "height": 2560,
+      "cfg": 1.0,
+      "steps": 8,
+      "checkpoint": "krea2_turbo_int8_convrot.safetensors",
+      "warmup_dispatch": {
+        "native_rms": 908,
+        "text_fusions": 1,
+        "cached_text": 8
+      },
+      "median_s": 12.508474249996652
+    },
+    "note": "Repeat after packaging and guard cleanup; reuse the recorded native_matrix control for context. This repeat does not constitute a separate paired control series."
+  },
+  "released_kitchen": {
+    "version": "0.2.42",
+    "case": "convrot-euler",
+    "attention": "SageAttention",
+    "control": {
+      "arm": "base",
+      "commit": "5f0d863aa0c52425ff27d48747bc45f9ab83c454",
+      "torch": "2.14.1+cu130",
+      "sage": true,
+      "checkpoint": "krea2_turbo_int8_convrot.safetensors",
+      "prompt_tokens": 478,
+      "sampler": "Euler",
+      "steps": 8,
+      "rows": [
+        {
+          "seed": 101,
+          "time_s": 13.764761099999305,
+          "rgb_sha256": "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08"
+        },
+        {
+          "seed": 102,
+          "time_s": 14.055613800010178,
+          "rgb_sha256": "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9"
+        },
+        {
+          "seed": 103,
+          "time_s": 13.614533700005268,
+          "rgb_sha256": "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943"
+        },
+        {
+          "seed": 104,
+          "time_s": 13.798430900002131,
+          "rgb_sha256": "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+        }
+      ],
+      "median_s": 13.781596000000718
+    },
+    "candidate": {
+      "rows": [
+        {
+          "seed": 101,
+          "time_s": 13.268057900000713,
+          "rgb_sha256": "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08"
+        },
+        {
+          "seed": 102,
+          "time_s": 13.889078699998208,
+          "rgb_sha256": "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9"
+        },
+        {
+          "seed": 103,
+          "time_s": 13.461473799994565,
+          "rgb_sha256": "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943"
+        },
+        {
+          "seed": 104,
+          "time_s": 13.647810700000264,
+          "rgb_sha256": "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+        }
+      ],
+      "sampler": "euler",
+      "width": 1920,
+      "height": 2560,
+      "cfg": 1.0,
+      "steps": 8,
+      "checkpoint": "krea2_turbo_int8_convrot.safetensors",
+      "warmup_dispatch": {
+        "native_rms": 0,
+        "text_fusions": 1,
+        "cached_text": 8
+      },
+      "median_s": 13.554642249997414
+    }
+  },
+  "operator_microbenchmark": [
+    {
+      "shape": [
+        1,
+        19678,
+        6144
+      ],
+      "strides": [
+        120901632,
+        6144,
+        1
+      ],
+      "torch_ms": 1.9295007705688476,
+      "kitchen_ms": 0.33843839168548584,
+      "exact": true,
+      "phases": {
+        "torch": [
+          1.935091209411621,
+          1.9821632385253907,
+          1.9091072082519531,
+          1.9239103317260742,
+          2.006534385681152,
+          1.8617088317871093
+        ],
+        "kitchen": [
+          0.34380159378051756,
+          0.33558719158172606,
+          0.3412895917892456,
+          0.3311295986175537,
+          0.38198399543762207,
+          0.33112320899963377
+        ]
+      }
+    },
+    {
+      "shape": [
+        1,
+        48,
+        19678,
+        128
+      ],
+      "strides": [
+        120901632,
+        128,
+        6144,
+        1
+      ],
+      "torch_ms": 2.4271520614624023,
+      "kitchen_ms": 0.34017760753631593,
+      "exact": true,
+      "phases": {
+        "torch": [
+          2.379097557067871,
+          2.4360864639282225,
+          2.4039039611816406,
+          2.418217658996582,
+          2.5154720306396485,
+          2.5470943450927734
+        ],
+        "kitchen": [
+          0.33862080574035647,
+          0.3336127996444702,
+          0.4157887935638428,
+          0.37976961135864257,
+          0.3417344093322754,
+          0.33343679904937745
+        ]
+      }
+    }
+  ]
+}

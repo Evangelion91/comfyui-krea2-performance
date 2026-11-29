@@ -1,6 +1,12 @@
 # Benchmark results
 
-All local series used one GeForce RTX 5090 (32 GB), Windows 11 Pro, driver 621.14, 1920×2560, batch 1 and eight Euler steps. The checkpoint was the Comfy-Org Krea 2 Turbo FP8 scaled release. Machine-readable data includes each measured frame, dispatch counts for the packaged binary, and hardware-counter coverage for the research series. [Per-frame data](benchmark-data.json) · [Experiment matrix in Russian](experiments.ru.md)
+## Upstream KSampler comparison
+
+[ComfyUI #18014](https://github.com/Comfy-Org/ComfyUI/pull/18014) and [Comfy Kitchen #372](https://github.com/Comfy-Org/comfy-kitchen/pull/372) contain the shared RMSNorm and Krea text-reuse work. Six same-seed configurations compared clean upstream with the revised code. Decoded RGB matched on 14 of 14 pairs. The largest INT8 ConvRot case (1920×2560, eight Euler steps, RTX 5090) measured 13.005 → 12.304 s for KSampler. A repeat on the published commit measured 12.508 s. Both used the proposed Kitchen kernel. With released Kitchen 0.2.42 on both sides, the same case measured 13.782 → 13.555 s. These timings exclude VAE and encoding. [Per-seed times, RGB hashes, dispatch counts and software revisions](ksampler-pr18014.json)
+
+## Earlier full-request benchmarks
+
+The following local series used one GeForce RTX 5090 (32 GB), Windows 11 Pro, driver 621.14, 1920×2560, batch 1 and eight Euler steps. The checkpoint was the Comfy-Org Krea 2 Turbo FP8 scaled release. Machine-readable data includes each measured frame, dispatch counts for the packaged binary, and hardware-counter coverage for the research series. [Per-frame data](benchmark-data.json) · [Experiment matrix in Russian](experiments.ru.md)
 
 ## Packaged build
 
