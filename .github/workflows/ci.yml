@@ -3,6 +3,7 @@ name: CPU checks
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -18,3 +19,103 @@ jobs:
       - run: python -m pip install -r benchmarks/requirements.txt
       - run: python -m compileall -q __init__.py krea2_accel benchmarks scripts tests
       - run: python -m unittest discover -s tests -v
+
+  krea:
+    name: Test the measured PRs on ${{ matrix.os }}
+    if: github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 40
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Check out the source trees recorded in the benchmark
+        shell: bash
+        run: |
+          set -euo pipefail
+          revision() { jq -er ".$1" docs/ksampler-graphs.json | tr -d '\r'; }
+          fetch_source() {
+            git init -q "$1"
+            git -C "$1" fetch -q --no-tags --depth=2 "https://github.com/$2.git" "$3"
+            git -C "$1" checkout --quiet --detach FETCH_HEAD
+          }
+          fetch_source original Comfy-Org/ComfyUI "$(revision comfy.trunk)"
+          fetch_source candidate Evangelion91/ComfyUI "$(revision comfy.commit)"
+          test "$(git -C original rev-parse HEAD)" = "$(revision comfy.trunk)"
+          test "$(git -C candidate rev-parse HEAD)" = "$(revision comfy.commit)"
+          test "$(git -C candidate rev-parse HEAD^)" = "$(revision comfy.trunk)"
+          test "$(git -C candidate rev-parse HEAD^{tree})" = "$(revision comfy.tree)"
+          fetch_source kitchen Evangelion91/comfy-kitchen "$(revision kitchen.commit)"
+          test "$(git -C kitchen rev-parse HEAD)" = "$(revision kitchen.commit)"
+          test "$(git -C kitchen rev-parse HEAD^)" = "$(revision kitchen.trunk)"
+          test "$(git -C kitchen rev-parse HEAD^{tree})" = "$(revision kitchen.tree)"
+          jq '{comfy,kitchen}' docs/ksampler-graphs.json
+      - name: Compile the new CUDA translation unit for the six Linux wheel targets
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$PWD/kitchen/comfy_kitchen/backends/cuda/ops/fp32_rms_norm.cu"
+          cd "$RUNNER_TEMP"
+          mkdir sdk
+          base=https://developer.download.nvidia.com/compute/cuda/redist
+          curl -fsSL --retry 3 "$base/redistrib_13.0.2.json" -o manifest.json
+          echo 'fce66717a81c510ffeb89ecc3e79849ab34af3b80139f750876d9033e31d71c2  manifest.json' | sha256sum -c -
+          for pkg in cuda_cccl cuda_crt cuda_cudart cuda_cuobjdump cuda_nvcc libnvvm; do
+            read -r path digest < <(jq -er --arg p "$pkg" '.[$p]["linux-x86_64"] | [.relative_path, .sha256] | @tsv' manifest.json)
+            curl -fsSL --retry 3 "$base/$path" -o "$pkg.tar.xz"
+            echo "$digest  $pkg.tar.xz" | sha256sum -c -
+            tar -xJf "$pkg.tar.xz" -C sdk --strip-components=1
+          done
+          sdk/bin/nvcc --version
+          sdk/bin/nvcc -std=c++20 -O3 -Xcompiler=-fPIC --use_fast_math --compress-mode=size \
+            --expt-relaxed-constexpr --expt-extended-lambda \
+            -gencode 'arch=compute_75,code=sm_75' -gencode 'arch=compute_80,code=sm_80' \
+            -gencode 'arch=compute_89,code=[sm_89,compute_89]' -gencode 'arch=compute_90a,code=sm_90a' \
+            -gencode 'arch=compute_100f,code=[sm_100f,compute_100f]' \
+            -gencode 'arch=compute_120f,code=[sm_120f,compute_120f]' -c "$src" -o rms.o
+          sdk/bin/cuobjdump -lelf rms.o | tee cubins.txt
+          test "$(grep -c 'ELF file' cubins.txt)" -eq 6
+          for arch in 75 80 89 90 100 120; do
+            grep -Eq "sm_${arch}[af]?\." cubins.txt
+          done
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r candidate/requirements.txt -r candidate/tests-unit/requirements.txt
+      - name: Compare small Krea models using released Kitchen
+        run: python benchmarks/check_conditioning.py --master original --pr candidate
+      - name: Test model changes with released Kitchen
+        working-directory: candidate
+        run: |
+          # A previous test module can set args.cpu and mask a collection failure.
+          python -m pytest -q tests-unit/comfy_test/krea2_text_condition_test.py
+          python -m pytest -q tests-unit/comfy_test/krea2_modulation_test.py
+          python -m pytest -q tests-unit/comfy_test/{model_prefetch_cleanup,diffusion_graph}_test.py
+      - name: Test the Kitchen reference implementation
+        working-directory: kitchen
+        run: |
+          python - <<'PY'
+          import pathlib
+          import comfy_kitchen as ck
+          assert pathlib.Path(ck.__file__).resolve().is_relative_to(pathlib.Path.cwd())
+          assert hasattr(ck, "fp32_rms_norm")
+          PY
+          python -m pytest -q -rs tests/test_fp32_rms_norm.py
+      - name: Run the full Linux unit suite with the same Python version as upstream CI
+        if: runner.os == 'Linux'
+        working-directory: candidate
+        run: python -m pytest -q --tb=short tests-unit

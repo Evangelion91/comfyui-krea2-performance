@@ -1,0 +1,1874 @@
+{
+  "source": {
+    "trunk": "88e7d9d6681723cc962a662be08fdf5b956c4d8e",
+    "commit": "a0cde97685fdb9691d0c5217634eb0f6fd01c1da",
+    "tree": "33544fe9323d43e1ea33e0bef9ee4f3ccca93214"
+  },
+  "before": {
+    "trunk": "88e7d9d6681723cc962a662be08fdf5b956c4d8e",
+    "commit": "437fef4ff6d48256f71d61706f2e784885a7b4f7",
+    "tree": "b7cb14c54ee274f6904ebb8b74132f7b3c1d00be"
+  },
+  "driver": "621.14",
+  "python": "3.13.14",
+  "nvcc": "13.0.88",
+  "cuda_archs": "120f",
+  "run": {
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "platform": "Windows",
+    "allocator": "native",
+    "extension_sha256": "0653993c3709bf6c15b319e2693dce355272bfc61e741d968d61026164de9e77",
+    "results": [
+      {
+        "shape": [
+          1,
+          19678,
+          6144
+        ],
+        "stride": [
+          120901632,
+          6144,
+          1
+        ],
+        "backend": "cuda",
+        "bits_equal": true,
+        "reference": {
+          "ms": 1.752,
+          "extra_peak_mib": 924.075,
+          "batches_ms": [
+            1.7515,
+            1.7525,
+            1.7525,
+            1.7478,
+            1.7531,
+            1.7514
+          ]
+        },
+        "native": {
+          "ms": 0.3358,
+          "extra_peak_mib": 230.602,
+          "batches_ms": [
+            0.3379,
+            0.3306,
+            0.34,
+            0.3332,
+            0.3412,
+            0.3338
+          ]
+        },
+        "matching_replays": 2
+      },
+      {
+        "shape": [
+          1,
+          48,
+          19678,
+          128
+        ],
+        "stride": [
+          120901632,
+          128,
+          6144,
+          1
+        ],
+        "backend": "cuda",
+        "bits_equal": true,
+        "reference": {
+          "ms": 2.2421,
+          "extra_peak_mib": 1389.604,
+          "batches_ms": [
+            2.24,
+            2.242,
+            2.2441,
+            2.2416,
+            2.246,
+            2.2422
+          ]
+        },
+        "native": {
+          "ms": 0.3379,
+          "extra_peak_mib": 230.602,
+          "batches_ms": [
+            0.3402,
+            0.3367,
+            0.3391,
+            0.3329,
+            0.3406,
+            0.3361
+          ]
+        },
+        "matching_replays": 2
+      }
+    ]
+  },
+  "eps": 1e-05,
+  "seed": 372,
+  "order": "ABBA x 3",
+  "calls_per_batch": 10,
+  "offsets_before": [
+    {
+      "width": 128,
+      "offset": 0,
+      "addr_mod_16": 0,
+      "native_calls": 1,
+      "changed_reference": 0,
+      "changed_ck": 0,
+      "differs": 0
+    },
+    {
+      "width": 128,
+      "offset": 1,
+      "addr_mod_16": 4,
+      "native_calls": 1,
+      "changed_reference": 27,
+      "changed_ck": 0,
+      "differs": 27
+    },
+    {
+      "width": 128,
+      "offset": 2,
+      "addr_mod_16": 8,
+      "native_calls": 1,
+      "changed_reference": 27,
+      "changed_ck": 0,
+      "differs": 27
+    },
+    {
+      "width": 128,
+      "offset": 3,
+      "addr_mod_16": 12,
+      "native_calls": 1,
+      "changed_reference": 27,
+      "changed_ck": 0,
+      "differs": 27
+    },
+    {
+      "width": 128,
+      "offset": 4,
+      "addr_mod_16": 0,
+      "native_calls": 1,
+      "changed_reference": 0,
+      "changed_ck": 0,
+      "differs": 0
+    },
+    {
+      "width": 6144,
+      "offset": 0,
+      "addr_mod_16": 0,
+      "native_calls": 1,
+      "changed_reference": 0,
+      "changed_ck": 0,
+      "differs": 0
+    },
+    {
+      "width": 6144,
+      "offset": 1,
+      "addr_mod_16": 4,
+      "native_calls": 1,
+      "changed_reference": 94,
+      "changed_ck": 0,
+      "differs": 94
+    },
+    {
+      "width": 6144,
+      "offset": 2,
+      "addr_mod_16": 8,
+      "native_calls": 1,
+      "changed_reference": 94,
+      "changed_ck": 0,
+      "differs": 94
+    },
+    {
+      "width": 6144,
+      "offset": 3,
+      "addr_mod_16": 12,
+      "native_calls": 1,
+      "changed_reference": 94,
+      "changed_ck": 0,
+      "differs": 94
+    },
+    {
+      "width": 6144,
+      "offset": 4,
+      "addr_mod_16": 0,
+      "native_calls": 1,
+      "changed_reference": 0,
+      "changed_ck": 0,
+      "differs": 0
+    }
+  ],
+  "offsets_after": [
+    {
+      "width": 128,
+      "offset": 0,
+      "addr_mod_16": 0,
+      "native_calls": 1,
+      "changed_reference": 0,
+      "changed_ck": 0,
+      "differs": 0
+    },
+    {
+      "width": 128,
+      "offset": 1,
+      "addr_mod_16": 4,
+      "native_calls": 0,
+      "changed_reference": 27,
+      "changed_ck": 27,
+      "differs": 0
+    },
+    {
+      "width": 128,
+      "offset": 2,
+      "addr_mod_16": 8,
+      "native_calls": 0,
+      "changed_reference": 27,
+      "changed_ck": 27,
+      "differs": 0
+    },
+    {
+      "width": 128,
+      "offset": 3,
+      "addr_mod_16": 12,
+      "native_calls": 0,
+      "changed_reference": 27,
+      "changed_ck": 27,
+      "differs": 0
+    },
+    {
+      "width": 128,
+      "offset": 4,
+      "addr_mod_16": 0,
+      "native_calls": 1,
+      "changed_reference": 0,
+      "changed_ck": 0,
+      "differs": 0
+    },
+    {
+      "width": 6144,
+      "offset": 0,
+      "addr_mod_16": 0,
+      "native_calls": 1,
+      "changed_reference": 0,
+      "changed_ck": 0,
+      "differs": 0
+    },
+    {
+      "width": 6144,
+      "offset": 1,
+      "addr_mod_16": 4,
+      "native_calls": 0,
+      "changed_reference": 94,
+      "changed_ck": 94,
+      "differs": 0
+    },
+    {
+      "width": 6144,
+      "offset": 2,
+      "addr_mod_16": 8,
+      "native_calls": 0,
+      "changed_reference": 94,
+      "changed_ck": 94,
+      "differs": 0
+    },
+    {
+      "width": 6144,
+      "offset": 3,
+      "addr_mod_16": 12,
+      "native_calls": 0,
+      "changed_reference": 94,
+      "changed_ck": 94,
+      "differs": 0
+    },
+    {
+      "width": 6144,
+      "offset": 4,
+      "addr_mod_16": 0,
+      "native_calls": 1,
+      "changed_reference": 0,
+      "changed_ck": 0,
+      "differs": 0
+    }
+  ],
+  "layout_seed": 20261212,
+  "layouts": [
+    {
+      "layout": "contiguous",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "transpose",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "padded",
+      "width": 128,
+      "rows": 2049,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "expanded",
+      "width": 128,
+      "rows": 62,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "vector",
+      "width": 128,
+      "rows": 1,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "noncontiguous_2d",
+      "width": 128,
+      "rows": 2049,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "multi_batch_strided",
+      "width": 128,
+      "rows": 8196,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "bf16",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_1",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_1",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_2",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_2",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_3",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_3",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_4",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_4",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_0.0",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_1e-05",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_0.01",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_1.0",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_10000.0",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "noncontiguous_weight",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "contiguous",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "transpose",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "padded",
+      "width": 128,
+      "rows": 2049,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "expanded",
+      "width": 128,
+      "rows": 62,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "vector",
+      "width": 128,
+      "rows": 1,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "noncontiguous_2d",
+      "width": 128,
+      "rows": 2049,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "multi_batch_strided",
+      "width": 128,
+      "rows": 8196,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "bf16",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_1",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_1",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_2",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_2",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_3",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_3",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_4",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_4",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_0.0",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_1e-05",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_0.01",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_1.0",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_10000.0",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "noncontiguous_weight",
+      "width": 128,
+      "rows": 4098,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "contiguous",
+      "width": 128,
+      "rows": 4098,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "transpose",
+      "width": 128,
+      "rows": 4098,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "padded",
+      "width": 128,
+      "rows": 2049,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "expanded",
+      "width": 128,
+      "rows": 62,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "vector",
+      "width": 128,
+      "rows": 1,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "noncontiguous_2d",
+      "width": 128,
+      "rows": 2049,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "multi_batch_strided",
+      "width": 128,
+      "rows": 8196,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "bf16",
+      "width": 128,
+      "rows": 4098,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_1",
+      "width": 128,
+      "rows": 4098,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_1",
+      "width": 128,
+      "rows": 4098,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_2",
+      "width": 128,
+      "rows": 4098,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_2",
+      "width": 128,
+      "rows": 4098,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_3",
+      "width": 128,
+      "rows": 4098,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_3",
+      "width": 128,
+      "rows": 4098,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_4",
+      "width": 128,
+      "rows": 4098,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_4",
+      "width": 128,
+      "rows": 4098,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_0.0",
+      "width": 128,
+      "rows": 4098,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_1e-05",
+      "width": 128,
+      "rows": 4098,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_0.01",
+      "width": 128,
+      "rows": 4098,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_1.0",
+      "width": 128,
+      "rows": 4098,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_10000.0",
+      "width": 128,
+      "rows": 4098,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "noncontiguous_weight",
+      "width": 128,
+      "rows": 4098,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "contiguous",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "transpose",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "padded",
+      "width": 6144,
+      "rows": 161,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "expanded",
+      "width": 6144,
+      "rows": 62,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "vector",
+      "width": 6144,
+      "rows": 1,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "noncontiguous_2d",
+      "width": 6144,
+      "rows": 161,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "multi_batch_strided",
+      "width": 6144,
+      "rows": 644,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "bf16",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_1",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_1",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_2",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_2",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_3",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_3",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_4",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_4",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_0.0",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_1e-05",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_0.01",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_1.0",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_10000.0",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-05,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "noncontiguous_weight",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-05,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "contiguous",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "transpose",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "padded",
+      "width": 6144,
+      "rows": 161,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "expanded",
+      "width": 6144,
+      "rows": 62,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "vector",
+      "width": 6144,
+      "rows": 1,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "noncontiguous_2d",
+      "width": 6144,
+      "rows": 161,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "multi_batch_strided",
+      "width": 6144,
+      "rows": 644,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "bf16",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_1",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_1",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_2",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_2",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_3",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_3",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_4",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_4",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_0.0",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_1e-05",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_0.01",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_1.0",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_10000.0",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-06,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "noncontiguous_weight",
+      "width": 6144,
+      "rows": 322,
+      "eps": 1e-06,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "contiguous",
+      "width": 6144,
+      "rows": 322,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "transpose",
+      "width": 6144,
+      "rows": 322,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "padded",
+      "width": 6144,
+      "rows": 161,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "expanded",
+      "width": 6144,
+      "rows": 62,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "vector",
+      "width": 6144,
+      "rows": 1,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "noncontiguous_2d",
+      "width": 6144,
+      "rows": 161,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "multi_batch_strided",
+      "width": 6144,
+      "rows": 644,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "bf16",
+      "width": 6144,
+      "rows": 322,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_1",
+      "width": 6144,
+      "rows": 322,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_1",
+      "width": 6144,
+      "rows": 322,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_2",
+      "width": 6144,
+      "rows": 322,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_2",
+      "width": 6144,
+      "rows": 322,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_3",
+      "width": 6144,
+      "rows": 322,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_3",
+      "width": 6144,
+      "rows": 322,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    },
+    {
+      "layout": "weight_offset_4",
+      "width": 6144,
+      "rows": 322,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "input_offset_4",
+      "width": 6144,
+      "rows": 322,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_0.0",
+      "width": 6144,
+      "rows": 322,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_1e-05",
+      "width": 6144,
+      "rows": 322,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_0.01",
+      "width": 6144,
+      "rows": 322,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_1.0",
+      "width": 6144,
+      "rows": 322,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "scale_10000.0",
+      "width": 6144,
+      "rows": 322,
+      "eps": 0.001,
+      "native": true,
+      "expected_native": true,
+      "bit_differences": 0
+    },
+    {
+      "layout": "noncontiguous_weight",
+      "width": 6144,
+      "rows": 322,
+      "eps": 0.001,
+      "native": false,
+      "expected_native": false,
+      "bit_differences": 0
+    }
+  ],
+  "alignment_source": {
+    "trunk": "88e7d9d6681723cc962a662be08fdf5b956c4d8e",
+    "commit": "395e3bf02e93a566a74f063244f0c1f95af59423",
+    "tree": "0592e411fa66b77542525aaf09daba75fcaaf990"
+  },
+  "alignment_run": {
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "platform": "Windows",
+    "allocator": "native",
+    "extension_sha256": "0653993c3709bf6c15b319e2693dce355272bfc61e741d968d61026164de9e77",
+    "results": [
+      {
+        "shape": [
+          1,
+          19678,
+          6144
+        ],
+        "stride": [
+          120901632,
+          6144,
+          1
+        ],
+        "backend": "cuda",
+        "bits_equal": true,
+        "reference": {
+          "ms": 2.215,
+          "extra_peak_mib": 924.075,
+          "batches_ms": [
+            2.2109,
+            2.2405,
+            2.1602,
+            2.2574,
+            2.1599,
+            2.2192
+          ]
+        },
+        "native": {
+          "ms": 0.3949,
+          "extra_peak_mib": 230.602,
+          "batches_ms": [
+            0.3951,
+            0.4159,
+            0.3946,
+            0.415,
+            0.3526,
+            0.3741
+          ]
+        },
+        "matching_replays": 2
+      },
+      {
+        "shape": [
+          1,
+          48,
+          19678,
+          128
+        ],
+        "stride": [
+          120901632,
+          128,
+          6144,
+          1
+        ],
+        "backend": "cuda",
+        "bits_equal": true,
+        "reference": {
+          "ms": 2.8486,
+          "extra_peak_mib": 1389.604,
+          "batches_ms": [
+            2.8607,
+            2.9094,
+            2.8542,
+            2.8274,
+            2.8429,
+            2.6228
+          ]
+        },
+        "native": {
+          "ms": 0.3957,
+          "extra_peak_mib": 230.602,
+          "batches_ms": [
+            0.3781,
+            0.3945,
+            0.3969,
+            0.3799,
+            0.3994,
+            0.4178
+          ]
+        },
+        "matching_replays": 2
+      }
+    ]
+  },
+  "epsilon_before": [
+    {
+      "width": 128,
+      "eps": "0.0",
+      "native": 1,
+      "zero_ref": "nan",
+      "zero_ck": "nan",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 128,
+      "eps": "1.401298464324817e-45",
+      "native": 1,
+      "zero_ref": "0.0",
+      "zero_ck": "nan",
+      "different": 128,
+      "bit_differences": 128
+    },
+    {
+      "width": 128,
+      "eps": "5.877471754111438e-39",
+      "native": 1,
+      "zero_ref": "0.0",
+      "zero_ck": "nan",
+      "different": 128,
+      "bit_differences": 128
+    },
+    {
+      "width": 128,
+      "eps": "1.1754943508222875e-38",
+      "native": 1,
+      "zero_ref": "0.0",
+      "zero_ck": "0.0",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 128,
+      "eps": "1e-05",
+      "native": 1,
+      "zero_ref": "0.0",
+      "zero_ck": "0.0",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 128,
+      "eps": "-5.877471754111438e-39",
+      "native": 1,
+      "zero_ref": "nan",
+      "zero_ck": "nan",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 128,
+      "eps": "1e-50",
+      "native": 1,
+      "zero_ref": "nan",
+      "zero_ck": "nan",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 128,
+      "eps": "inf",
+      "native": 1,
+      "zero_ref": "0.0",
+      "zero_ck": "0.0",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 6144,
+      "eps": "0.0",
+      "native": 1,
+      "zero_ref": "nan",
+      "zero_ck": "nan",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 6144,
+      "eps": "1.401298464324817e-45",
+      "native": 1,
+      "zero_ref": "0.0",
+      "zero_ck": "nan",
+      "different": 6144,
+      "bit_differences": 6144
+    },
+    {
+      "width": 6144,
+      "eps": "5.877471754111438e-39",
+      "native": 1,
+      "zero_ref": "0.0",
+      "zero_ck": "nan",
+      "different": 6144,
+      "bit_differences": 6144
+    },
+    {
+      "width": 6144,
+      "eps": "1.1754943508222875e-38",
+      "native": 1,
+      "zero_ref": "0.0",
+      "zero_ck": "0.0",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 6144,
+      "eps": "1e-05",
+      "native": 1,
+      "zero_ref": "0.0",
+      "zero_ck": "0.0",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 6144,
+      "eps": "-5.877471754111438e-39",
+      "native": 1,
+      "zero_ref": "nan",
+      "zero_ck": "nan",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 6144,
+      "eps": "1e-50",
+      "native": 1,
+      "zero_ref": "nan",
+      "zero_ck": "nan",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 6144,
+      "eps": "inf",
+      "native": 1,
+      "zero_ref": "0.0",
+      "zero_ck": "0.0",
+      "different": 0,
+      "bit_differences": 0
+    }
+  ],
+  "epsilon_after": [
+    {
+      "width": 128,
+      "eps": "0.0",
+      "native": 1,
+      "zero_ref": "nan",
+      "zero_ck": "nan",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 128,
+      "eps": "1.401298464324817e-45",
+      "native": 0,
+      "zero_ref": "0.0",
+      "zero_ck": "0.0",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 128,
+      "eps": "5.877471754111438e-39",
+      "native": 0,
+      "zero_ref": "0.0",
+      "zero_ck": "0.0",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 128,
+      "eps": "1.1754943508222875e-38",
+      "native": 1,
+      "zero_ref": "0.0",
+      "zero_ck": "0.0",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 128,
+      "eps": "1e-05",
+      "native": 1,
+      "zero_ref": "0.0",
+      "zero_ck": "0.0",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 128,
+      "eps": "-5.877471754111438e-39",
+      "native": 0,
+      "zero_ref": "nan",
+      "zero_ck": "nan",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 128,
+      "eps": "1e-50",
+      "native": 0,
+      "zero_ref": "nan",
+      "zero_ck": "nan",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 128,
+      "eps": "inf",
+      "native": 1,
+      "zero_ref": "0.0",
+      "zero_ck": "0.0",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 6144,
+      "eps": "0.0",
+      "native": 1,
+      "zero_ref": "nan",
+      "zero_ck": "nan",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 6144,
+      "eps": "1.401298464324817e-45",
+      "native": 0,
+      "zero_ref": "0.0",
+      "zero_ck": "0.0",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 6144,
+      "eps": "5.877471754111438e-39",
+      "native": 0,
+      "zero_ref": "0.0",
+      "zero_ck": "0.0",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 6144,
+      "eps": "1.1754943508222875e-38",
+      "native": 1,
+      "zero_ref": "0.0",
+      "zero_ck": "0.0",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 6144,
+      "eps": "1e-05",
+      "native": 1,
+      "zero_ref": "0.0",
+      "zero_ck": "0.0",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 6144,
+      "eps": "-5.877471754111438e-39",
+      "native": 0,
+      "zero_ref": "nan",
+      "zero_ck": "nan",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 6144,
+      "eps": "1e-50",
+      "native": 0,
+      "zero_ref": "nan",
+      "zero_ck": "nan",
+      "different": 0,
+      "bit_differences": 0
+    },
+    {
+      "width": 6144,
+      "eps": "inf",
+      "native": 1,
+      "zero_ref": "0.0",
+      "zero_ck": "0.0",
+      "different": 0,
+      "bit_differences": 0
+    }
+  ],
+  "epsilon_seed": 372,
+  "notes": "offsets_before uses before. alignment_source adds the weight alignment check. epsilon_before and alignment_run use alignment_source. source adds the subnormal epsilon fallback. run, offsets_after, layouts and epsilon_after use source. The three revisions use the same compiled CUDA extension."
+}

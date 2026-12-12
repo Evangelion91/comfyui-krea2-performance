@@ -6,6 +6,8 @@
 
 An opt-in ComfyUI accelerator for **Krea 2 Turbo FP8 scaled on GeForce RTX 5090**. It fuses work around the dense transformer, uses shape-tuned CUDA kernels, and provides a benchmark that checks decoded pixels against stock ComfyUI.
 
+For the upstream changes in [ComfyUI #18014](https://github.com/Comfy-Org/ComfyUI/pull/18014) and [Comfy Kitchen #372](https://github.com/Comfy-Org/comfy-kitchen/pull/372), see the [KSampler comparison with and without CUDA Graphs](docs/ksampler.md). It uses the official INT8 ConvRot checkpoint and runs independently of this plug-in.
+
 ## Results on RTX 5090
 
 | Configuration | Control | Accelerator | RGB check |

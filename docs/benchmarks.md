@@ -1,25 +1,34 @@
 # Benchmark results
 
+The [KSampler comparison](ksampler.md) separates the ComfyUI changes from the Kitchen kernel using matched builds. It also checks the default BF16 path with the released Kitchen wheel.
+
 ## FP32-weighted RMSNorm in Comfy Kitchen
 
 [Kitchen #372](https://github.com/Comfy-Org/comfy-kitchen/pull/372) reads FP16 activations directly, reduces and weights each row in FP32, then writes FP16. The reference is `F.rms_norm(x.float(), (x.shape[-1],), weight, 1e-5).to(x.dtype)`. Both layouts below have the same number of elements. The strided input comes from transposing heads and tokens.
 
 | Input | PyTorch → fused, ms | Extra peak allocation, MiB | Bitwise checks |
 | --- | ---: | ---: | --- |
-| Contiguous `[1,19678,6144]` | 1.782 → 0.338 | 924.1 → 230.6 | Direct call and both graph replays passed |
-| Strided `[1,48,19678,128]` | 2.291 → 0.353 | 1389.6 → 230.6 | Direct call and both graph replays passed |
+| Contiguous `[1,19678,6144]` | 1.752 → 0.336 | 924.1 → 230.6 | Direct call and both graph replays passed |
+| Strided `[1,48,19678,128]` | 2.242 → 0.338 | 1389.6 → 230.6 | Direct call and both graph replays passed |
 
 These are per-operation measurements on a GeForce RTX 5090, Windows, PyTorch 2.14.1+cu130 and the native PyTorch allocator. Peak allocation is the increase in `torch.cuda.max_memory_allocated()` over live inputs, including the output. Whole-workflow memory savings depend on which operation sets the peak.
 
-The [probe](../benchmarks/rmsnorm.py) asserts CUDA dispatch, warms both paths, then times six batches per path with CUDA events (ABBA × 3, ten calls per batch). It compares FP16 bit patterns against PyTorch and changes the input before each CUDA Graph replay. The table shows the first run. A repeat during CPU compilation and tests reproduced the allocations and bit checks with higher latencies on both paths. [Both runs, raw batch times and source revisions](rmsnorm-372.json)
+The [probe](../benchmarks/rmsnorm.py) asserts CUDA dispatch, warms both paths, then times six batches per path with CUDA events (ABBA × 3, ten calls per batch). It compares FP16 bit patterns against PyTorch and changes the input before each CUDA Graph replay. The table shows the [alignment-checked revision](rmsnorm-372-alignment.json). [Earlier runs](rmsnorm-372.json) used the same native binary and a different Python dispatch check. Timings varied across sessions. Allocations and bitwise results were stable on these aligned inputs.
 
-To reproduce, use a CUDA build of Kitchen with #372 on SM120. The measured source combines [main at 88e7d9d](https://github.com/Comfy-Org/comfy-kitchen/commit/88e7d9d6681723cc962a662be08fdf5b956c4d8e) and [the PR at 437fef4](https://github.com/Comfy-Org/comfy-kitchen/pull/372/commits/437fef4ff6d48256f71d61706f2e784885a7b4f7). Run from the root of this repository with the built package installed, or add `--kitchen PATH` for the directory containing the built `comfy_kitchen` package. This standalone check needs no model weights or ComfyUI server.
+**Why alignment matters.** A contiguous FP32 slice can begin four bytes after the start of a vector. [PyTorch's CUDA implementation](https://github.com/pytorch/pytorch/blob/5c4886908584029761b579af026dcfb627c84070/aten/src/ATen/native/cuda/layer_norm_kernel.cu#L1162-L1198) checks the weight address when choosing a reduction. Keeping the same values but shifting the storage by 1, 2 or 3 FP32 elements changed 27 output elements at width 128 and 94 at width 6144 in this probe. The previous dispatch disagreed with PyTorch at those positions. The revised dispatch uses PyTorch for misaligned weights and keeps CUDA at offsets 0 and 4.
+
+The [layout check](../benchmarks/rmsnorm_layouts.py) covers that controlled comparison and 132 cases spanning strides, offsets, magnitudes, epsilon and dtype. The revised operation matched every output bit in 72 CUDA cases and 60 fallbacks. [Per-case results and the before/after comparison](rmsnorm-372-alignment.json)
+
+**Why epsilon matters.** Fast math can flush a subnormal FP32 epsilon to zero. On all-zero rows that produced NaNs at both widths for ε = 2⁻¹⁴⁹ and 2⁻¹²⁷. The dispatcher now sends these calls to PyTorch. The separate 16-case check matched the reference bit for bit, including the boundary at 2⁻¹²⁶ and the standard 1e-5. The latter two still used CUDA.
+
+To reproduce, use [Kitchen #372 at a0cde97](https://github.com/Comfy-Org/comfy-kitchen/commit/a0cde97685fdb9691d0c5217634eb0f6fd01c1da) built for SM120. Run from this repository with the built package installed, or add `--kitchen PATH` for the directory containing the built `comfy_kitchen` package. These checks need no model weights or ComfyUI server.
 
 ```sh
 python benchmarks/rmsnorm.py --output rmsnorm.json
+python benchmarks/rmsnorm_layouts.py --output layouts.json
 ```
 
-## Upstream KSampler comparison
+## Earlier upstream KSampler comparison
 
 [ComfyUI #18014](https://github.com/Comfy-Org/ComfyUI/pull/18014) and [Comfy Kitchen #372](https://github.com/Comfy-Org/comfy-kitchen/pull/372) contain the shared RMSNorm and Krea text-reuse work. Six same-seed configurations compared clean upstream with the revised code. Decoded RGB matched on 14 of 14 pairs. The largest INT8 ConvRot case (1920×2560, eight Euler steps, RTX 5090) measured 13.005 → 12.304 s for KSampler. A repeat on the published commit measured 12.508 s. Both used the proposed Kitchen kernel. With released Kitchen 0.2.42 on both sides, the same case measured 13.782 → 13.555 s. These timings exclude VAE and encoding. [Per-seed times, RGB hashes, dispatch counts and software revisions](ksampler-pr18014.json)
 

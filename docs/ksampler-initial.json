@@ -1,0 +1,1193 @@
+{
+  "comfy": {
+    "trunk": "6e6edc6617abd25c22ee730eee65404aa7dd7236",
+    "tree": "19bbd196afefda45ecaf0a228e00f5525eecd821",
+    "commit": "7382e5edea3aaf013fc89a49d94b4427144d7f97"
+  },
+  "kitchen": {
+    "trunk": "88e7d9d6681723cc962a662be08fdf5b956c4d8e",
+    "commit": "437fef4ff6d48256f71d61706f2e784885a7b4f7",
+    "tree": "b7cb14c54ee274f6904ebb8b74132f7b3c1d00be"
+  },
+  "model_sha256": {
+    "krea2_turbo_int8_convrot.safetensors": "8e4eeda70dd5037ab1ba2bef6b417f9f901e26093117cf397f741fc1fdaaf3f1",
+    "qwen3vl_4b_fp8_scaled.safetensors": "54bd5144df0bbc25dd6ccadfcb826b521445a1b06ae5a42570bdd2974ca87094",
+    "qwen_image_vae.safetensors": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f"
+  },
+  "environment": {
+    "driver": "621.14",
+    "os": "Windows",
+    "python": "3.13.14",
+    "aimdo": "0.6.2",
+    "sageattention": "2.2.0+cu130torch2.10.0andhigher.post6",
+    "nvcc": "13.0.88",
+    "cuda_archs": "120f"
+  },
+  "arms": {
+    "A": "ComfyUI master + Kitchen main",
+    "B": "ComfyUI #18014 + Kitchen main",
+    "C": "ComfyUI #18014 + Kitchen #372",
+    "D": "ComfyUI master + Kitchen #372",
+    "E": "ComfyUI master + Kitchen 0.2.43",
+    "F": "ComfyUI #18014 + Kitchen 0.2.43"
+  },
+  "cuda_extension_sha256": {
+    "A": "5662d3d91354eede4a326ec834a63ca530ae52b4dea5fa5bb597654aa0d75d00",
+    "B": "5662d3d91354eede4a326ec834a63ca530ae52b4dea5fa5bb597654aa0d75d00",
+    "C": "0653993c3709bf6c15b319e2693dce355272bfc61e741d968d61026164de9e77",
+    "D": "0653993c3709bf6c15b319e2693dce355272bfc61e741d968d61026164de9e77",
+    "E": "5229f25c9886b2207b60162407d6da6d31b92a76a2763ac676124598b7f0e3d1",
+    "F": "5229f25c9886b2207b60162407d6da6d31b92a76a2763ac676124598b7f0e3d1"
+  },
+  "method": "One fresh process per run. KSampler wall seconds between CUDA synchronizations, no VAE or PNG in the timer. Dispatch is instrumented only on seed 301. Warm-ups 301 and 302 excluded. Each run lists times and hashes in measured seed order. Compare contiguous latent bytes and VAE-decoded uint8 RGB per seed. Medians use all measured times in each arm before rounding.",
+  "cases": {
+    "default_short": {
+      "settings": {
+        "gpu": "NVIDIA GeForce RTX 5090",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "sampler": "euler",
+        "schedule": "simple",
+        "cfg": 1.0,
+        "width": 1024,
+        "height": 1024,
+        "steps": 8,
+        "checkpoint": "krea2_turbo_int8_convrot.safetensors",
+        "clip": {
+          "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+          "type": "krea2",
+          "device": "default"
+        },
+        "vae": {
+          "vae_name": "qwen_image_vae.safetensors"
+        },
+        "prompt_sha256": "8986803360f598505bc87ca66a91250de7752632d0147d49973013bb61af4caa",
+        "prompt_tokens": 19,
+        "attention": "attention_pytorch",
+        "diffusion_graphs": false,
+        "aimdo_active": true,
+        "allocator": "cudaMallocAsync",
+        "stock": true,
+        "inference_dtype": "torch.bfloat16",
+        "fp16_accumulation": false
+      },
+      "seeds": [
+        101,
+        102,
+        103,
+        104
+      ],
+      "runs_in_order": [
+        {
+          "arm": "E",
+          "warmups_s": [
+            5.792913,
+            2.336079
+          ],
+          "times_s": [
+            2.432678,
+            2.33651,
+            2.31816,
+            2.353969
+          ],
+          "rgb_sha256": [
+            "277a90e1d556be5d08ff396cb256967873e5b3887cfad4809cd82ffb6f38e63e",
+            "2cdc95ad5a451d558080b8b18465788e432646c1996ee0df0fae2008f10bd0dd",
+            "948a8e3cf0ebffb9d7c088cd2574dec8a200e8c202a841aa8820367943a11a2a",
+            "01106ce4760af8e2d9d86c8108f6c83ac91395c2674d1e8222275eab966a7ebd"
+          ],
+          "latent_sha256": [
+            "b480d5b3670135aae02758310d03c0ff7da8dc7bc3efe11433fe29dc8f3125cc",
+            "1fecb5f38a24f77130810b2af5b483cbcf7614ba95e69e3f6fca3d052f9a0bc3",
+            "e9069f0bc4d83d3989be28757ba0ce7664d749d47e34df14adc1fd91a8a3d04d",
+            "b16b148d9d60121457b395f69a29228752b6cbb7cbe075b41e42302a059e13ea"
+          ],
+          "median_s": 2.34524,
+          "warmup_dispatch": {
+            "text_fusions": 8,
+            "native_rms": 0,
+            "cached_text": 0,
+            "graph_replays": 0,
+            "graph_captures": 0,
+            "sage_calls": 0
+          }
+        },
+        {
+          "arm": "F",
+          "warmups_s": [
+            5.595588,
+            2.276141
+          ],
+          "times_s": [
+            2.274223,
+            2.311763,
+            2.293095,
+            2.30115
+          ],
+          "rgb_sha256": [
+            "277a90e1d556be5d08ff396cb256967873e5b3887cfad4809cd82ffb6f38e63e",
+            "2cdc95ad5a451d558080b8b18465788e432646c1996ee0df0fae2008f10bd0dd",
+            "948a8e3cf0ebffb9d7c088cd2574dec8a200e8c202a841aa8820367943a11a2a",
+            "01106ce4760af8e2d9d86c8108f6c83ac91395c2674d1e8222275eab966a7ebd"
+          ],
+          "latent_sha256": [
+            "b480d5b3670135aae02758310d03c0ff7da8dc7bc3efe11433fe29dc8f3125cc",
+            "1fecb5f38a24f77130810b2af5b483cbcf7614ba95e69e3f6fca3d052f9a0bc3",
+            "e9069f0bc4d83d3989be28757ba0ce7664d749d47e34df14adc1fd91a8a3d04d",
+            "b16b148d9d60121457b395f69a29228752b6cbb7cbe075b41e42302a059e13ea"
+          ],
+          "median_s": 2.297123,
+          "warmup_dispatch": {
+            "text_fusions": 1,
+            "native_rms": 0,
+            "cached_text": 8,
+            "graph_replays": 0,
+            "graph_captures": 0,
+            "sage_calls": 0
+          }
+        },
+        {
+          "arm": "F",
+          "warmups_s": [
+            5.361166,
+            2.321427
+          ],
+          "times_s": [
+            2.319043,
+            2.309615,
+            2.288379,
+            2.290635
+          ],
+          "rgb_sha256": [
+            "277a90e1d556be5d08ff396cb256967873e5b3887cfad4809cd82ffb6f38e63e",
+            "2cdc95ad5a451d558080b8b18465788e432646c1996ee0df0fae2008f10bd0dd",
+            "948a8e3cf0ebffb9d7c088cd2574dec8a200e8c202a841aa8820367943a11a2a",
+            "01106ce4760af8e2d9d86c8108f6c83ac91395c2674d1e8222275eab966a7ebd"
+          ],
+          "latent_sha256": [
+            "b480d5b3670135aae02758310d03c0ff7da8dc7bc3efe11433fe29dc8f3125cc",
+            "1fecb5f38a24f77130810b2af5b483cbcf7614ba95e69e3f6fca3d052f9a0bc3",
+            "e9069f0bc4d83d3989be28757ba0ce7664d749d47e34df14adc1fd91a8a3d04d",
+            "b16b148d9d60121457b395f69a29228752b6cbb7cbe075b41e42302a059e13ea"
+          ],
+          "median_s": 2.300125,
+          "warmup_dispatch": {
+            "text_fusions": 1,
+            "native_rms": 0,
+            "cached_text": 8,
+            "graph_replays": 0,
+            "graph_captures": 0,
+            "sage_calls": 0
+          }
+        },
+        {
+          "arm": "E",
+          "warmups_s": [
+            5.512565,
+            2.325481
+          ],
+          "times_s": [
+            2.325847,
+            2.354973,
+            2.364025,
+            2.371574
+          ],
+          "rgb_sha256": [
+            "277a90e1d556be5d08ff396cb256967873e5b3887cfad4809cd82ffb6f38e63e",
+            "2cdc95ad5a451d558080b8b18465788e432646c1996ee0df0fae2008f10bd0dd",
+            "948a8e3cf0ebffb9d7c088cd2574dec8a200e8c202a841aa8820367943a11a2a",
+            "01106ce4760af8e2d9d86c8108f6c83ac91395c2674d1e8222275eab966a7ebd"
+          ],
+          "latent_sha256": [
+            "b480d5b3670135aae02758310d03c0ff7da8dc7bc3efe11433fe29dc8f3125cc",
+            "1fecb5f38a24f77130810b2af5b483cbcf7614ba95e69e3f6fca3d052f9a0bc3",
+            "e9069f0bc4d83d3989be28757ba0ce7664d749d47e34df14adc1fd91a8a3d04d",
+            "b16b148d9d60121457b395f69a29228752b6cbb7cbe075b41e42302a059e13ea"
+          ],
+          "median_s": 2.359499,
+          "warmup_dispatch": {
+            "text_fusions": 8,
+            "native_rms": 0,
+            "cached_text": 0,
+            "graph_replays": 0,
+            "graph_captures": 0,
+            "sage_calls": 0
+          }
+        }
+      ],
+      "median_s": {
+        "E": 2.354471,
+        "F": 2.297123
+      },
+      "all_measured_hashes_identical_by_seed": true,
+      "compiler_breaks": 0,
+      "compiler_rogues": 0
+    },
+    "combined_cfg": {
+      "settings": {
+        "gpu": "NVIDIA GeForce RTX 5090",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "sampler": "euler",
+        "schedule": "simple",
+        "cfg": 2.0,
+        "width": 768,
+        "height": 768,
+        "steps": 4,
+        "checkpoint": "krea2_turbo_int8_convrot.safetensors",
+        "clip": {
+          "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+          "type": "krea2",
+          "device": "default"
+        },
+        "vae": {
+          "vae_name": "qwen_image_vae.safetensors"
+        },
+        "prompt_sha256": "8233f7c1445915516b481dea13017329be858f7dbaacdbf355d9826c9d673b64",
+        "prompt_tokens": 478,
+        "attention": "attention_sage",
+        "diffusion_graphs": false,
+        "aimdo_active": true,
+        "allocator": "cudaMallocAsync",
+        "stock": false,
+        "inference_dtype": "torch.float16",
+        "fp16_accumulation": true
+      },
+      "seeds": [
+        101,
+        102
+      ],
+      "runs_in_order": [
+        {
+          "arm": "D",
+          "warmups_s": [
+            4.693744,
+            1.645293
+          ],
+          "times_s": [
+            1.66028,
+            1.6675
+          ],
+          "rgb_sha256": [
+            "ce48efafd47030cbff2f370d0d40ddfa5d502712d7670af2b6a7f07eaceb4611",
+            "67975bb386d4dc2155a3d932cb03acaa6e95a01acb7386be5051c881fb7ae683"
+          ],
+          "latent_sha256": [
+            "77344c6497da05620c4501376a8ac8eb336dc10adb36be4521e0de4983fdf3d6",
+            "8fb835e88791f1af28ecc457e68b4ae55744e68654b9c83cb291ccf31e737dad"
+          ],
+          "median_s": 1.66389,
+          "warmup_dispatch": {
+            "text_fusions": 4,
+            "native_rms": 0,
+            "cached_text": 0,
+            "graph_replays": 0,
+            "graph_captures": 0,
+            "sage_calls": 128
+          }
+        },
+        {
+          "arm": "C",
+          "warmups_s": [
+            4.572291,
+            1.556725
+          ],
+          "times_s": [
+            1.545813,
+            1.542138
+          ],
+          "rgb_sha256": [
+            "ce48efafd47030cbff2f370d0d40ddfa5d502712d7670af2b6a7f07eaceb4611",
+            "67975bb386d4dc2155a3d932cb03acaa6e95a01acb7386be5051c881fb7ae683"
+          ],
+          "latent_sha256": [
+            "77344c6497da05620c4501376a8ac8eb336dc10adb36be4521e0de4983fdf3d6",
+            "8fb835e88791f1af28ecc457e68b4ae55744e68654b9c83cb291ccf31e737dad"
+          ],
+          "median_s": 1.543975,
+          "warmup_dispatch": {
+            "text_fusions": 4,
+            "native_rms": 228,
+            "cached_text": 0,
+            "graph_replays": 0,
+            "graph_captures": 0,
+            "sage_calls": 128
+          }
+        }
+      ],
+      "median_s": {
+        "D": 1.66389,
+        "C": 1.543975
+      },
+      "all_measured_hashes_identical_by_seed": true,
+      "compiler_breaks": 0,
+      "compiler_rogues": 0
+    },
+    "fp16_graphs": {
+      "settings": {
+        "gpu": "NVIDIA GeForce RTX 5090",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "sampler": "euler",
+        "schedule": "simple",
+        "cfg": 1.0,
+        "width": 1920,
+        "height": 2560,
+        "steps": 8,
+        "checkpoint": "krea2_turbo_int8_convrot.safetensors",
+        "clip": {
+          "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+          "type": "krea2",
+          "device": "default"
+        },
+        "vae": {
+          "vae_name": "qwen_image_vae.safetensors"
+        },
+        "prompt_sha256": "8233f7c1445915516b481dea13017329be858f7dbaacdbf355d9826c9d673b64",
+        "prompt_tokens": 478,
+        "attention": "attention_sage",
+        "diffusion_graphs": true,
+        "aimdo_active": true,
+        "allocator": "cudaMallocAsync",
+        "stock": false,
+        "inference_dtype": "torch.float16",
+        "fp16_accumulation": true
+      },
+      "seeds": [
+        101,
+        102,
+        103,
+        104
+      ],
+      "runs_in_order": [
+        {
+          "arm": "A",
+          "warmups_s": [
+            21.533289,
+            12.848761
+          ],
+          "times_s": [
+            12.974663,
+            13.030986,
+            13.02718,
+            13.059532
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 13.029083,
+          "warmup_dispatch": {
+            "text_fusions": 8,
+            "native_rms": 0,
+            "cached_text": 0,
+            "graph_replays": 196,
+            "graph_captures": 28,
+            "sage_calls": 88
+          }
+        },
+        {
+          "arm": "B",
+          "warmups_s": [
+            15.094787,
+            12.88893
+          ],
+          "times_s": [
+            12.98262,
+            13.000402,
+            12.918173,
+            12.958222
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 12.970421,
+          "warmup_dispatch": {
+            "text_fusions": 1,
+            "native_rms": 0,
+            "cached_text": 8,
+            "graph_replays": 196,
+            "graph_captures": 28,
+            "sage_calls": 60
+          }
+        },
+        {
+          "arm": "C",
+          "warmups_s": [
+            14.103784,
+            11.882968
+          ],
+          "times_s": [
+            11.991009,
+            12.022151,
+            12.006219,
+            11.986742
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 11.998614,
+          "warmup_dispatch": {
+            "text_fusions": 1,
+            "native_rms": 236,
+            "cached_text": 8,
+            "graph_replays": 196,
+            "graph_captures": 28,
+            "sage_calls": 60
+          }
+        },
+        {
+          "arm": "C",
+          "warmups_s": [
+            13.869584,
+            11.892292
+          ],
+          "times_s": [
+            11.969488,
+            11.977358,
+            11.952577,
+            12.00434
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 11.973423,
+          "warmup_dispatch": {
+            "text_fusions": 1,
+            "native_rms": 236,
+            "cached_text": 8,
+            "graph_replays": 196,
+            "graph_captures": 28,
+            "sage_calls": 60
+          }
+        },
+        {
+          "arm": "B",
+          "warmups_s": [
+            15.031883,
+            12.952318
+          ],
+          "times_s": [
+            12.926387,
+            12.93332,
+            12.94432,
+            13.020646
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 12.93882,
+          "warmup_dispatch": {
+            "text_fusions": 1,
+            "native_rms": 0,
+            "cached_text": 8,
+            "graph_replays": 196,
+            "graph_captures": 28,
+            "sage_calls": 60
+          }
+        },
+        {
+          "arm": "A",
+          "warmups_s": [
+            15.176359,
+            13.551786
+          ],
+          "times_s": [
+            13.398617,
+            13.291202,
+            13.113546,
+            13.296839
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 13.29402,
+          "warmup_dispatch": {
+            "text_fusions": 8,
+            "native_rms": 0,
+            "cached_text": 0,
+            "graph_replays": 196,
+            "graph_captures": 28,
+            "sage_calls": 88
+          }
+        }
+      ],
+      "median_s": {
+        "A": 13.086539,
+        "B": 12.951271,
+        "C": 11.988875
+      },
+      "all_measured_hashes_identical_by_seed": true,
+      "compiler_breaks": 0,
+      "compiler_rogues": 0
+    },
+    "fp16_plain": {
+      "settings": {
+        "gpu": "NVIDIA GeForce RTX 5090",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "sampler": "euler",
+        "schedule": "simple",
+        "cfg": 1.0,
+        "width": 1920,
+        "height": 2560,
+        "steps": 8,
+        "checkpoint": "krea2_turbo_int8_convrot.safetensors",
+        "clip": {
+          "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+          "type": "krea2",
+          "device": "default"
+        },
+        "vae": {
+          "vae_name": "qwen_image_vae.safetensors"
+        },
+        "prompt_sha256": "8233f7c1445915516b481dea13017329be858f7dbaacdbf355d9826c9d673b64",
+        "prompt_tokens": 478,
+        "attention": "attention_sage",
+        "diffusion_graphs": false,
+        "aimdo_active": true,
+        "allocator": "cudaMallocAsync",
+        "stock": false,
+        "inference_dtype": "torch.float16",
+        "fp16_accumulation": true
+      },
+      "seeds": [
+        101,
+        102,
+        103,
+        104
+      ],
+      "runs_in_order": [
+        {
+          "arm": "A",
+          "warmups_s": [
+            15.051427,
+            12.960718
+          ],
+          "times_s": [
+            13.135078,
+            12.973342,
+            12.973423,
+            13.143456
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 13.05425,
+          "warmup_dispatch": {
+            "text_fusions": 8,
+            "native_rms": 0,
+            "cached_text": 0,
+            "graph_replays": 0,
+            "graph_captures": 0,
+            "sage_calls": 256
+          }
+        },
+        {
+          "arm": "B",
+          "warmups_s": [
+            15.047669,
+            12.873912
+          ],
+          "times_s": [
+            12.959155,
+            13.087921,
+            13.153438,
+            12.980197
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 13.034059,
+          "warmup_dispatch": {
+            "text_fusions": 1,
+            "native_rms": 0,
+            "cached_text": 8,
+            "graph_replays": 0,
+            "graph_captures": 0,
+            "sage_calls": 228
+          }
+        },
+        {
+          "arm": "C",
+          "warmups_s": [
+            14.235488,
+            11.905018
+          ],
+          "times_s": [
+            12.156258,
+            11.973091,
+            11.965907,
+            11.943206
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 11.969499,
+          "warmup_dispatch": {
+            "text_fusions": 1,
+            "native_rms": 908,
+            "cached_text": 8,
+            "graph_replays": 0,
+            "graph_captures": 0,
+            "sage_calls": 228
+          }
+        },
+        {
+          "arm": "C",
+          "warmups_s": [
+            14.085364,
+            11.919153
+          ],
+          "times_s": [
+            11.948974,
+            11.961405,
+            12.030564,
+            11.957506
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 11.959456,
+          "warmup_dispatch": {
+            "text_fusions": 1,
+            "native_rms": 908,
+            "cached_text": 8,
+            "graph_replays": 0,
+            "graph_captures": 0,
+            "sage_calls": 228
+          }
+        },
+        {
+          "arm": "B",
+          "warmups_s": [
+            14.98984,
+            12.815891
+          ],
+          "times_s": [
+            13.456855,
+            13.404387,
+            13.364483,
+            13.308084
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 13.384435,
+          "warmup_dispatch": {
+            "text_fusions": 1,
+            "native_rms": 0,
+            "cached_text": 8,
+            "graph_replays": 0,
+            "graph_captures": 0,
+            "sage_calls": 228
+          }
+        },
+        {
+          "arm": "A",
+          "warmups_s": [
+            15.620681,
+            13.340422
+          ],
+          "times_s": [
+            13.347531,
+            13.398107,
+            13.383071,
+            13.377139
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 13.380105,
+          "warmup_dispatch": {
+            "text_fusions": 8,
+            "native_rms": 0,
+            "cached_text": 0,
+            "graph_replays": 0,
+            "graph_captures": 0,
+            "sage_calls": 256
+          }
+        }
+      ],
+      "median_s": {
+        "A": 13.245493,
+        "B": 13.230761,
+        "C": 11.963656
+      },
+      "all_measured_hashes_identical_by_seed": true,
+      "compiler_breaks": 0,
+      "compiler_rogues": 0
+    },
+    "same_kitchen_graphs": {
+      "settings": {
+        "gpu": "NVIDIA GeForce RTX 5090",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "sampler": "euler",
+        "schedule": "simple",
+        "cfg": 1.0,
+        "width": 1920,
+        "height": 2560,
+        "steps": 8,
+        "checkpoint": "krea2_turbo_int8_convrot.safetensors",
+        "clip": {
+          "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+          "type": "krea2",
+          "device": "default"
+        },
+        "vae": {
+          "vae_name": "qwen_image_vae.safetensors"
+        },
+        "prompt_sha256": "8233f7c1445915516b481dea13017329be858f7dbaacdbf355d9826c9d673b64",
+        "prompt_tokens": 478,
+        "attention": "attention_sage",
+        "diffusion_graphs": true,
+        "aimdo_active": true,
+        "allocator": "cudaMallocAsync",
+        "stock": false,
+        "inference_dtype": "torch.float16",
+        "fp16_accumulation": true
+      },
+      "seeds": [
+        101,
+        102,
+        103,
+        104
+      ],
+      "runs_in_order": [
+        {
+          "arm": "D",
+          "warmups_s": [
+            17.095776,
+            14.913431
+          ],
+          "times_s": [
+            14.668592,
+            14.393835,
+            14.412968,
+            14.81215
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 14.54078,
+          "warmup_dispatch": {
+            "text_fusions": 8,
+            "native_rms": 0,
+            "cached_text": 0,
+            "graph_replays": 196,
+            "graph_captures": 28,
+            "sage_calls": 88
+          }
+        },
+        {
+          "arm": "C",
+          "warmups_s": [
+            15.539278,
+            13.166612
+          ],
+          "times_s": [
+            13.414373,
+            13.396435,
+            13.509223,
+            13.228112
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 13.405404,
+          "warmup_dispatch": {
+            "text_fusions": 1,
+            "native_rms": 236,
+            "cached_text": 8,
+            "graph_replays": 196,
+            "graph_captures": 28,
+            "sage_calls": 60
+          }
+        },
+        {
+          "arm": "C",
+          "warmups_s": [
+            15.68233,
+            13.380811
+          ],
+          "times_s": [
+            13.3427,
+            13.382093,
+            13.469772,
+            13.213984
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 13.362396,
+          "warmup_dispatch": {
+            "text_fusions": 1,
+            "native_rms": 236,
+            "cached_text": 8,
+            "graph_replays": 196,
+            "graph_captures": 28,
+            "sage_calls": 60
+          }
+        },
+        {
+          "arm": "D",
+          "warmups_s": [
+            17.025987,
+            14.662044
+          ],
+          "times_s": [
+            15.330928,
+            14.891805,
+            14.342804,
+            14.781596
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 14.8367,
+          "warmup_dispatch": {
+            "text_fusions": 8,
+            "native_rms": 0,
+            "cached_text": 0,
+            "graph_replays": 196,
+            "graph_captures": 28,
+            "sage_calls": 88
+          }
+        }
+      ],
+      "median_s": {
+        "D": 14.725094,
+        "C": 13.389264
+      },
+      "all_measured_hashes_identical_by_seed": true,
+      "compiler_breaks": 0,
+      "compiler_rogues": 0
+    },
+    "same_kitchen_plain": {
+      "settings": {
+        "gpu": "NVIDIA GeForce RTX 5090",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "sampler": "euler",
+        "schedule": "simple",
+        "cfg": 1.0,
+        "width": 1920,
+        "height": 2560,
+        "steps": 8,
+        "checkpoint": "krea2_turbo_int8_convrot.safetensors",
+        "clip": {
+          "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+          "type": "krea2",
+          "device": "default"
+        },
+        "vae": {
+          "vae_name": "qwen_image_vae.safetensors"
+        },
+        "prompt_sha256": "8233f7c1445915516b481dea13017329be858f7dbaacdbf355d9826c9d673b64",
+        "prompt_tokens": 478,
+        "attention": "attention_sage",
+        "diffusion_graphs": false,
+        "aimdo_active": true,
+        "allocator": "cudaMallocAsync",
+        "stock": false,
+        "inference_dtype": "torch.float16",
+        "fp16_accumulation": true
+      },
+      "seeds": [
+        101,
+        102,
+        103,
+        104
+      ],
+      "runs_in_order": [
+        {
+          "arm": "C",
+          "warmups_s": [
+            15.5576,
+            13.520577
+          ],
+          "times_s": [
+            13.339395,
+            13.568927,
+            13.602716,
+            13.216276
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 13.454161,
+          "warmup_dispatch": {
+            "text_fusions": 1,
+            "native_rms": 908,
+            "cached_text": 8,
+            "graph_replays": 0,
+            "graph_captures": 0,
+            "sage_calls": 228
+          }
+        },
+        {
+          "arm": "D",
+          "warmups_s": [
+            16.987312,
+            14.765242
+          ],
+          "times_s": [
+            14.805145,
+            14.712372,
+            14.204999,
+            13.693972
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 14.458685,
+          "warmup_dispatch": {
+            "text_fusions": 8,
+            "native_rms": 0,
+            "cached_text": 0,
+            "graph_replays": 0,
+            "graph_captures": 0,
+            "sage_calls": 256
+          }
+        },
+        {
+          "arm": "D",
+          "warmups_s": [
+            15.37027,
+            13.249691
+          ],
+          "times_s": [
+            14.762545,
+            15.261519,
+            15.190446,
+            15.365146
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 15.225983,
+          "warmup_dispatch": {
+            "text_fusions": 8,
+            "native_rms": 0,
+            "cached_text": 0,
+            "graph_replays": 0,
+            "graph_captures": 0,
+            "sage_calls": 256
+          }
+        },
+        {
+          "arm": "C",
+          "warmups_s": [
+            16.012608,
+            13.760081
+          ],
+          "times_s": [
+            13.614455,
+            13.729461,
+            13.669714,
+            13.655208
+          ],
+          "rgb_sha256": [
+            "7cdcc4244ba7cd548204f464f1e644836f9e430ac732c342de6e627e507c9c08",
+            "83e2d5b98b00b7c64e61dea324ed206443f22590790db29a53cfd1fb70cb8ef9",
+            "7c82b8bd055ad41103ee0d2d9cbbab3910725c594d9d75ef0de70a7ccf79b943",
+            "5badb2e99310243be37f812dc48e8ee2c906710cf8ab2fedcc8519fcaa311765"
+          ],
+          "latent_sha256": [
+            "e566968917fa77763a48616663d5f6b971a2a58b429a6c7e31de4f1ccc1a4fb0",
+            "0a11b4eb2c6043409c706e19e729e8592ed5e2b05a9796dc43ec408d8f13d4b6",
+            "04df9a2f56c77074e321062f55504880b42f940e2edda3483347526fadda69ed",
+            "3aaa19b89caf02d1aaaf454b4797516f931f26f8e3b5def633fbc0e51f6be328"
+          ],
+          "median_s": 13.662461,
+          "warmup_dispatch": {
+            "text_fusions": 1,
+            "native_rms": 908,
+            "cached_text": 8,
+            "graph_replays": 0,
+            "graph_captures": 0,
+            "sage_calls": 228
+          }
+        }
+      ],
+      "median_s": {
+        "C": 13.608586,
+        "D": 14.783845
+      },
+      "all_measured_hashes_identical_by_seed": true,
+      "compiler_breaks": 0,
+      "compiler_rogues": 0
+    }
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "comfy": {
+    "commit": "67644898f9b0171df38c709717f71d9b4fafd833",
+    "trunk": "6e6edc6617abd25c22ee730eee65404aa7dd7236",
+    "tree": "9dcebe2c8157b8bbd32ba932678296ad03dc2fe1"
+  },
+  "kitchen": {
+    "trunk": "88e7d9d6681723cc962a662be08fdf5b956c4d8e",
+    "commit": "a0cde97685fdb9691d0c5217634eb0f6fd01c1da",
+    "tree": "33544fe9323d43e1ea33e0bef9ee4f3ccca93214"
+  },
+  "seeds": [
+    101,
+    102,
+    103,
+    104
+  ],
+  "order": "FEEFEFFE",
+  "runner_sha256": "3b70d42ba7684e346d0e4937d45d5d07b8e1f73cc89d067e7e80c9240a35dff7",
+  "case": "convrot-euler",
+  "profile": "stock",
+  "reason": "The original two pairs spanned a shift in elapsed time for both arms.",
+  "comparison": "Report all paired process medians, their differences and the pooled arm medians. Two original and four additional pairs, each made of two adjacent processes.",
+  "settings": {
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "sampler": "euler",
+    "schedule": "simple",
+    "cfg": 1.0,
+    "width": 1920,
+    "height": 2560,
+    "steps": 8,
+    "checkpoint": "krea2_turbo_int8_convrot.safetensors",
+    "clip": {
+      "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+      "type": "krea2",
+      "device": "default"
+    },
+    "vae": {
+      "vae_name": "qwen_image_vae.safetensors"
+    },
+    "prompt_sha256": "8233f7c1445915516b481dea13017329be858f7dbaacdbf355d9826c9d673b64",
+    "prompt_tokens": 478,
+    "attention": "attention_pytorch",
+    "diffusion_graphs": false,
+    "aimdo_active": true,
+    "allocator": "cudaMallocAsync",
+    "stock": true,
+    "inference_dtype": "torch.bfloat16",
+    "fp16_accumulation": false
+  },
+  "cuda_extension_sha256": "5229f25c9886b2207b60162407d6da6d31b92a76a2763ac676124598b7f0e3d1",
+  "initial_series": "ksampler-scope.json",
+  "timing_note": "The GPU utilization guard deferred the start of process 2 in the repeat. The first process was complete and was retained. Elapsed time between that process finishing and process 2 starting was 196 seconds.",
+  "additional_processes": [
+    {
+      "arm": "F",
+      "median_s": 23.834073,
+      "times_s": [
+        23.684218,
+        23.983928,
+        23.43919,
+        24.592146
+      ],
+      "warmups_s": [
+        28.096264,
+        22.701807
+      ],
+      "warmup_dispatch": {
+        "text_fusions": 1,
+        "native_rms": 0,
+        "cached_text": 8,
+        "graph_replays": 0,
+        "graph_captures": 0,
+        "sage_calls": 0
+      },
+      "latent_sha256": [
+        "0d998a8be7a790d1c0d45011e10020f491d3235922c68cbfdb6202a90b883061",
+        "b4cb5cc89bbe21dc08786c51e25d2c0bf2f7d77200f156425c46b8605c471890",
+        "d0e73d035864d726838531014e213c19405a2568065fde81cec0f8b3f0f7d1d8",
+        "fec085548928a2dbdc436300b28c5661211077eecf6c84f6c87eff860416d92e"
+      ],
+      "rgb_sha256": [
+        "6db91bfb8eec4e25448713830438ac3ca819803d8c75dadecc47e8b96e369a15",
+        "f0f20a2d29ea626fb8c1bcbd0c9422e0df48164a00637b91b380eca864cfe111",
+        "fd0cf26acc61bf517be7af2e24cb665ee2efd6d37d797b823a9b90c1356918fc",
+        "26e3aebc7b202e298e4d48bf8705b5907f4e2317a0e7c60a714ad4a009379c69"
+      ],
+      "malloc_breaks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "E",
+      "median_s": 19.914141,
+      "times_s": [
+        21.545041,
+        20.026016,
+        19.802267,
+        19.681822
+      ],
+      "warmups_s": [
+        23.875092,
+        21.505953
+      ],
+      "warmup_dispatch": {
+        "text_fusions": 8,
+        "native_rms": 0,
+        "cached_text": 0,
+        "graph_replays": 0,
+        "graph_captures": 0,
+        "sage_calls": 0
+      },
+      "latent_sha256": [
+        "0d998a8be7a790d1c0d45011e10020f491d3235922c68cbfdb6202a90b883061",
+        "b4cb5cc89bbe21dc08786c51e25d2c0bf2f7d77200f156425c46b8605c471890",
+        "d0e73d035864d726838531014e213c19405a2568065fde81cec0f8b3f0f7d1d8",
+        "fec085548928a2dbdc436300b28c5661211077eecf6c84f6c87eff860416d92e"
+      ],
+      "rgb_sha256": [
+        "6db91bfb8eec4e25448713830438ac3ca819803d8c75dadecc47e8b96e369a15",
+        "f0f20a2d29ea626fb8c1bcbd0c9422e0df48164a00637b91b380eca864cfe111",
+        "fd0cf26acc61bf517be7af2e24cb665ee2efd6d37d797b823a9b90c1356918fc",
+        "26e3aebc7b202e298e4d48bf8705b5907f4e2317a0e7c60a714ad4a009379c69"
+      ],
+      "malloc_breaks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "E",
+      "median_s": 19.629451,
+      "times_s": [
+        19.681695,
+        19.577208,
+        19.548648,
+        19.682279
+      ],
+      "warmups_s": [
+        22.836272,
+        19.658362
+      ],
+      "warmup_dispatch": {
+        "text_fusions": 8,
+        "native_rms": 0,
+        "cached_text": 0,
+        "graph_replays": 0,
+        "graph_captures": 0,
+        "sage_calls": 0
+      },
+      "latent_sha256": [
+        "0d998a8be7a790d1c0d45011e10020f491d3235922c68cbfdb6202a90b883061",
+        "b4cb5cc89bbe21dc08786c51e25d2c0bf2f7d77200f156425c46b8605c471890",
+        "d0e73d035864d726838531014e213c19405a2568065fde81cec0f8b3f0f7d1d8",
+        "fec085548928a2dbdc436300b28c5661211077eecf6c84f6c87eff860416d92e"
+      ],
+      "rgb_sha256": [
+        "6db91bfb8eec4e25448713830438ac3ca819803d8c75dadecc47e8b96e369a15",
+        "f0f20a2d29ea626fb8c1bcbd0c9422e0df48164a00637b91b380eca864cfe111",
+        "fd0cf26acc61bf517be7af2e24cb665ee2efd6d37d797b823a9b90c1356918fc",
+        "26e3aebc7b202e298e4d48bf8705b5907f4e2317a0e7c60a714ad4a009379c69"
+      ],
+      "malloc_breaks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "F",
+      "median_s": 19.558859,
+      "times_s": [
+        19.848838,
+        20.638645,
+        18.465496,
+        19.26888
+      ],
+      "warmups_s": [
+        22.533663,
+        19.725021
+      ],
+      "warmup_dispatch": {
+        "text_fusions": 1,
+        "native_rms": 0,
+        "cached_text": 8,
+        "graph_replays": 0,
+        "graph_captures": 0,
+        "sage_calls": 0
+      },
+      "latent_sha256": [
+        "0d998a8be7a790d1c0d45011e10020f491d3235922c68cbfdb6202a90b883061",
+        "b4cb5cc89bbe21dc08786c51e25d2c0bf2f7d77200f156425c46b8605c471890",
+        "d0e73d035864d726838531014e213c19405a2568065fde81cec0f8b3f0f7d1d8",
+        "fec085548928a2dbdc436300b28c5661211077eecf6c84f6c87eff860416d92e"
+      ],
+      "rgb_sha256": [
+        "6db91bfb8eec4e25448713830438ac3ca819803d8c75dadecc47e8b96e369a15",
+        "f0f20a2d29ea626fb8c1bcbd0c9422e0df48164a00637b91b380eca864cfe111",
+        "fd0cf26acc61bf517be7af2e24cb665ee2efd6d37d797b823a9b90c1356918fc",
+        "26e3aebc7b202e298e4d48bf8705b5907f4e2317a0e7c60a714ad4a009379c69"
+      ],
+      "malloc_breaks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "E",
+      "median_s": 18.890994,
+      "times_s": [
+        18.783863,
+        18.937773,
+        18.844215,
+        19.439645
+      ],
+      "warmups_s": [
+        23.490102,
+        21.156321
+      ],
+      "warmup_dispatch": {
+        "text_fusions": 8,
+        "native_rms": 0,
+        "cached_text": 0,
+        "graph_replays": 0,
+        "graph_captures": 0,
+        "sage_calls": 0
+      },
+      "latent_sha256": [
+        "0d998a8be7a790d1c0d45011e10020f491d3235922c68cbfdb6202a90b883061",
+        "b4cb5cc89bbe21dc08786c51e25d2c0bf2f7d77200f156425c46b8605c471890",
+        "d0e73d035864d726838531014e213c19405a2568065fde81cec0f8b3f0f7d1d8",
+        "fec085548928a2dbdc436300b28c5661211077eecf6c84f6c87eff860416d92e"
+      ],
+      "rgb_sha256": [
+        "6db91bfb8eec4e25448713830438ac3ca819803d8c75dadecc47e8b96e369a15",
+        "f0f20a2d29ea626fb8c1bcbd0c9422e0df48164a00637b91b380eca864cfe111",
+        "fd0cf26acc61bf517be7af2e24cb665ee2efd6d37d797b823a9b90c1356918fc",
+        "26e3aebc7b202e298e4d48bf8705b5907f4e2317a0e7c60a714ad4a009379c69"
+      ],
+      "malloc_breaks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "F",
+      "median_s": 18.895808,
+      "times_s": [
+        19.161463,
+        19.024047,
+        18.743465,
+        18.767568
+      ],
+      "warmups_s": [
+        22.410484,
+        19.581678
+      ],
+      "warmup_dispatch": {
+        "text_fusions": 1,
+        "native_rms": 0,
+        "cached_text": 8,
+        "graph_replays": 0,
+        "graph_captures": 0,
+        "sage_calls": 0
+      },
+      "latent_sha256": [
+        "0d998a8be7a790d1c0d45011e10020f491d3235922c68cbfdb6202a90b883061",
+        "b4cb5cc89bbe21dc08786c51e25d2c0bf2f7d77200f156425c46b8605c471890",
+        "d0e73d035864d726838531014e213c19405a2568065fde81cec0f8b3f0f7d1d8",
+        "fec085548928a2dbdc436300b28c5661211077eecf6c84f6c87eff860416d92e"
+      ],
+      "rgb_sha256": [
+        "6db91bfb8eec4e25448713830438ac3ca819803d8c75dadecc47e8b96e369a15",
+        "f0f20a2d29ea626fb8c1bcbd0c9422e0df48164a00637b91b380eca864cfe111",
+        "fd0cf26acc61bf517be7af2e24cb665ee2efd6d37d797b823a9b90c1356918fc",
+        "26e3aebc7b202e298e4d48bf8705b5907f4e2317a0e7c60a714ad4a009379c69"
+      ],
+      "malloc_breaks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "F",
+      "median_s": 18.257169,
+      "times_s": [
+        18.229744,
+        18.131201,
+        18.284594,
+        18.972774
+      ],
+      "warmups_s": [
+        21.446725,
+        18.898714
+      ],
+      "warmup_dispatch": {
+        "text_fusions": 1,
+        "native_rms": 0,
+        "cached_text": 8,
+        "graph_replays": 0,
+        "graph_captures": 0,
+        "sage_calls": 0
+      },
+      "latent_sha256": [
+        "0d998a8be7a790d1c0d45011e10020f491d3235922c68cbfdb6202a90b883061",
+        "b4cb5cc89bbe21dc08786c51e25d2c0bf2f7d77200f156425c46b8605c471890",
+        "d0e73d035864d726838531014e213c19405a2568065fde81cec0f8b3f0f7d1d8",
+        "fec085548928a2dbdc436300b28c5661211077eecf6c84f6c87eff860416d92e"
+      ],
+      "rgb_sha256": [
+        "6db91bfb8eec4e25448713830438ac3ca819803d8c75dadecc47e8b96e369a15",
+        "f0f20a2d29ea626fb8c1bcbd0c9422e0df48164a00637b91b380eca864cfe111",
+        "fd0cf26acc61bf517be7af2e24cb665ee2efd6d37d797b823a9b90c1356918fc",
+        "26e3aebc7b202e298e4d48bf8705b5907f4e2317a0e7c60a714ad4a009379c69"
+      ],
+      "malloc_breaks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "E",
+      "median_s": 19.720697,
+      "times_s": [
+        19.689683,
+        19.710646,
+        19.831353,
+        19.730749
+      ],
+      "warmups_s": [
+        23.2131,
+        19.927183
+      ],
+      "warmup_dispatch": {
+        "text_fusions": 8,
+        "native_rms": 0,
+        "cached_text": 0,
+        "graph_replays": 0,
+        "graph_captures": 0,
+        "sage_calls": 0
+      },
+      "latent_sha256": [
+        "0d998a8be7a790d1c0d45011e10020f491d3235922c68cbfdb6202a90b883061",
+        "b4cb5cc89bbe21dc08786c51e25d2c0bf2f7d77200f156425c46b8605c471890",
+        "d0e73d035864d726838531014e213c19405a2568065fde81cec0f8b3f0f7d1d8",
+        "fec085548928a2dbdc436300b28c5661211077eecf6c84f6c87eff860416d92e"
+      ],
+      "rgb_sha256": [
+        "6db91bfb8eec4e25448713830438ac3ca819803d8c75dadecc47e8b96e369a15",
+        "f0f20a2d29ea626fb8c1bcbd0c9422e0df48164a00637b91b380eca864cfe111",
+        "fd0cf26acc61bf517be7af2e24cb665ee2efd6d37d797b823a9b90c1356918fc",
+        "26e3aebc7b202e298e4d48bf8705b5907f4e2317a0e7c60a714ad4a009379c69"
+      ],
+      "malloc_breaks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "paired_processes": [
+    {
+      "order": "EF",
+      "master_s": 20.67662,
+      "pr_s": 20.697293,
+      "saved_s": -0.020673
+    },
+    {
+      "order": "FE",
+      "master_s": 17.764275,
+      "pr_s": 17.757697,
+      "saved_s": 0.006578
+    },
+    {
+      "order": "FE",
+      "master_s": 19.914141,
+      "pr_s": 23.834073,
+      "saved_s": -3.919932
+    },
+    {
+      "order": "EF",
+      "master_s": 19.629451,
+      "pr_s": 19.558859,
+      "saved_s": 0.070592
+    },
+    {
+      "order": "EF",
+      "master_s": 18.890994,
+      "pr_s": 18.895808,
+      "saved_s": -0.004814
+    },
+    {
+      "order": "FE",
+      "master_s": 19.720697,
+      "pr_s": 18.257169,
+      "saved_s": 1.463528
+    }
+  ],
+  "pooled_median_s": {
+    "E": 19.682051,
+    "F": 19.092755
+  },
+  "median_paired_saving_s": 0.000882,
+  "wins": 3
+}
