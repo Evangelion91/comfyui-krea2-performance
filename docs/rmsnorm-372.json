@@ -1,0 +1,195 @@
+{
+  "source": {
+    "trunk": "88e7d9d6681723cc962a662be08fdf5b956c4d8e",
+    "commit": "437fef4ff6d48256f71d61706f2e784885a7b4f7",
+    "tree": "b7cb14c54ee274f6904ebb8b74132f7b3c1d00be"
+  },
+  "driver": "621.14",
+  "nvcc": "13.0.88",
+  "cuda_archs": "120f",
+  "python": "3.13.14",
+  "eps": 1e-05,
+  "seed": 372,
+  "order": "ABBA x 3",
+  "calls_per_batch": 10,
+  "first_run": {
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "platform": "Windows",
+    "allocator": "native",
+    "extension_sha256": "0653993c3709bf6c15b319e2693dce355272bfc61e741d968d61026164de9e77",
+    "results": [
+      {
+        "shape": [
+          1,
+          19678,
+          6144
+        ],
+        "stride": [
+          120901632,
+          6144,
+          1
+        ],
+        "backend": "cuda",
+        "bits_equal": true,
+        "reference": {
+          "ms": 1.7818,
+          "extra_peak_mib": 924.075,
+          "batches_ms": [
+            1.7795,
+            1.7857,
+            1.7764,
+            1.917,
+            1.7841,
+            1.7775
+          ]
+        },
+        "native": {
+          "ms": 0.3382,
+          "extra_peak_mib": 230.602,
+          "batches_ms": [
+            0.3429,
+            0.3367,
+            0.3398,
+            0.3348,
+            0.3418,
+            0.3354
+          ]
+        },
+        "matching_replays": 2
+      },
+      {
+        "shape": [
+          1,
+          48,
+          19678,
+          128
+        ],
+        "stride": [
+          120901632,
+          128,
+          6144,
+          1
+        ],
+        "backend": "cuda",
+        "bits_equal": true,
+        "reference": {
+          "ms": 2.291,
+          "extra_peak_mib": 1389.604,
+          "batches_ms": [
+            2.2961,
+            2.282,
+            2.2859,
+            2.3485,
+            2.2858,
+            2.3129
+          ]
+        },
+        "native": {
+          "ms": 0.353,
+          "extra_peak_mib": 230.602,
+          "batches_ms": [
+            0.3688,
+            0.3491,
+            0.3562,
+            0.3495,
+            0.3562,
+            0.3498
+          ]
+        },
+        "matching_replays": 2
+      }
+    ]
+  },
+  "repeat_during_cpu_build_and_tests": {
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "platform": "Windows",
+    "allocator": "native",
+    "extension_sha256": "0653993c3709bf6c15b319e2693dce355272bfc61e741d968d61026164de9e77",
+    "results": [
+      {
+        "shape": [
+          1,
+          19678,
+          6144
+        ],
+        "stride": [
+          120901632,
+          6144,
+          1
+        ],
+        "backend": "cuda",
+        "bits_equal": true,
+        "reference": {
+          "ms": 2.439,
+          "extra_peak_mib": 924.075,
+          "batches_ms": [
+            2.4459,
+            2.4444,
+            2.4502,
+            2.3956,
+            2.3793,
+            2.4336
+          ]
+        },
+        "native": {
+          "ms": 0.4374,
+          "extra_peak_mib": 230.602,
+          "batches_ms": [
+            0.4351,
+            0.4396,
+            0.4475,
+            0.421,
+            0.4448,
+            0.4205
+          ]
+        },
+        "matching_replays": 2
+      },
+      {
+        "shape": [
+          1,
+          48,
+          19678,
+          128
+        ],
+        "stride": [
+          120901632,
+          128,
+          6144,
+          1
+        ],
+        "backend": "cuda",
+        "bits_equal": true,
+        "reference": {
+          "ms": 3.4081,
+          "extra_peak_mib": 1389.604,
+          "batches_ms": [
+            3.0893,
+            3.3209,
+            3.561,
+            3.1716,
+            3.4953,
+            3.6731
+          ]
+        },
+        "native": {
+          "ms": 0.4742,
+          "extra_peak_mib": 230.602,
+          "batches_ms": [
+            0.4313,
+            0.5139,
+            0.4596,
+            0.4837,
+            0.4817,
+            0.4666
+          ]
+        },
+        "matching_replays": 2
+      }
+    ]
+  }
+}

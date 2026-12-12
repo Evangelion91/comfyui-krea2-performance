@@ -1,5 +1,24 @@
 # Benchmark results
 
+## FP32-weighted RMSNorm in Comfy Kitchen
+
+[Kitchen #372](https://github.com/Comfy-Org/comfy-kitchen/pull/372) reads FP16 activations directly, reduces and weights each row in FP32, then writes FP16. The reference is `F.rms_norm(x.float(), (x.shape[-1],), weight, 1e-5).to(x.dtype)`. Both layouts below have the same number of elements. The strided input comes from transposing heads and tokens.
+
+| Input | PyTorch → fused, ms | Extra peak allocation, MiB | Bitwise checks |
+| --- | ---: | ---: | --- |
+| Contiguous `[1,19678,6144]` | 1.782 → 0.338 | 924.1 → 230.6 | Direct call and both graph replays passed |
+| Strided `[1,48,19678,128]` | 2.291 → 0.353 | 1389.6 → 230.6 | Direct call and both graph replays passed |
+
+These are per-operation measurements on a GeForce RTX 5090, Windows, PyTorch 2.14.1+cu130 and the native PyTorch allocator. Peak allocation is the increase in `torch.cuda.max_memory_allocated()` over live inputs, including the output. Whole-workflow memory savings depend on which operation sets the peak.
+
+The [probe](../benchmarks/rmsnorm.py) asserts CUDA dispatch, warms both paths, then times six batches per path with CUDA events (ABBA × 3, ten calls per batch). It compares FP16 bit patterns against PyTorch and changes the input before each CUDA Graph replay. The table shows the first run. A repeat during CPU compilation and tests reproduced the allocations and bit checks with higher latencies on both paths. [Both runs, raw batch times and source revisions](rmsnorm-372.json)
+
+To reproduce, use a CUDA build of Kitchen with #372 on SM120. The measured source combines [main at 88e7d9d](https://github.com/Comfy-Org/comfy-kitchen/commit/88e7d9d6681723cc962a662be08fdf5b956c4d8e) and [the PR at 437fef4](https://github.com/Comfy-Org/comfy-kitchen/pull/372/commits/437fef4ff6d48256f71d61706f2e784885a7b4f7). Run from the root of this repository with the built package installed, or add `--kitchen PATH` for the directory containing the built `comfy_kitchen` package. This standalone check needs no model weights or ComfyUI server.
+
+```sh
+python benchmarks/rmsnorm.py --output rmsnorm.json
+```
+
 ## Upstream KSampler comparison
 
 [ComfyUI #18014](https://github.com/Comfy-Org/ComfyUI/pull/18014) and [Comfy Kitchen #372](https://github.com/Comfy-Org/comfy-kitchen/pull/372) contain the shared RMSNorm and Krea text-reuse work. Six same-seed configurations compared clean upstream with the revised code. Decoded RGB matched on 14 of 14 pairs. The largest INT8 ConvRot case (1920×2560, eight Euler steps, RTX 5090) measured 13.005 → 12.304 s for KSampler. A repeat on the published commit measured 12.508 s. Both used the proposed Kitchen kernel. With released Kitchen 0.2.42 on both sides, the same case measured 13.782 → 13.555 s. These timings exclude VAE and encoding. [Per-seed times, RGB hashes, dispatch counts and software revisions](ksampler-pr18014.json)
